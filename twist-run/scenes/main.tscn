@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://jghuaqp8sl0j"]
+
+[ext_resource type="Script" uid="uid://dudgwmajqkc2f" path="res://scenes/main.gd" id="1_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://dd6f7qvpob33r" path="res://scenes/player.tscn" id="1_o5qli"]
+[ext_resource type="PackedScene" uid="uid://cyx7yc45xq4gk" path="res://scenes/cactus.tscn" id="3_sugp2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8pkhr"]
+size = Vector2(1318, 52)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hjvny"]
+size = Vector2(34.5, 635)
+
+[node name="main" type="Node2D" unique_id=935455958]
+script = ExtResource("1_0wfyh")
+
+[node name="Player" parent="." unique_id=1953008386 instance=ExtResource("1_o5qli")]
+position = Vector2(477, 313)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1816926386]
+position = Vector2(576, 622)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=576789314]
+position = Vector2(83, 0)
+shape = SubResource("RectangleShape2D_8pkhr")
+
+[node name="ColorRect" type="ColorRect" parent="StaticBody2D" unique_id=1557336733]
+offset_left = -576.0
+offset_top = -27.0
+offset_right = 742.0
+offset_bottom = 27.0
+color = Color(0.46358675, 0.46358675, 0.4635867, 1)
+
+[node name="Timer" type="Timer" parent="." unique_id=1568497338]
+autostart = true
+
+[node name="Cactus" parent="." unique_id=700122365 instance=ExtResource("3_sugp2")]
+position = Vector2(-39, 0)
+
+[node name="End Wall" type="Area2D" parent="." unique_id=862778494]
+position = Vector2(-27, 317)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="End Wall" unique_id=799681725]
+shape = SubResource("RectangleShape2D_hjvny")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="body_entered" from="End Wall" to="." method="_on_area_2d_body_entered"]

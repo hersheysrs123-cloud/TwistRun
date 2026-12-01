@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cyx7yc45xq4gk"]
+
+[ext_resource type="Script" uid="uid://cibbvaja0fva3" path="res://scenes/cactus.gd" id="1_3uwn4"]
+[ext_resource type="Texture2D" uid="uid://c1nx0xk6jww7w" path="res://assets/New Piskel.png" id="1_fy5iu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fy5iu"]
+size = Vector2(14, 22)
+
+[node name="Cactus" type="CharacterBody2D" unique_id=700122365 groups=["cacti"]]
+scale = Vector2(4, 4)
+script = ExtResource("1_3uwn4")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=872218265]
+texture_filter = 1
+texture = ExtResource("1_fy5iu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1097496223]
+position = Vector2(0, 5)
+shape = SubResource("RectangleShape2D_fy5iu")
