@@ -8,6 +8,7 @@ size = Vector2(14, 22)
 
 [node name="Cactus" type="CharacterBody2D" unique_id=700122365 groups=["cacti"]]
 scale = Vector2(4, 4)
+collision_mask = 2
 script = ExtResource("1_3uwn4")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=872218265]

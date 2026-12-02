@@ -31,17 +31,33 @@ offset_right = 742.0
 offset_bottom = 27.0
 color = Color(0.46358675, 0.46358675, 0.4635867, 1)
 
-[node name="Timer" type="Timer" parent="." unique_id=1568497338]
+[node name="SpawnTime" type="Timer" parent="." unique_id=1568497338]
+wait_time = 1.5
 autostart = true
 
 [node name="Cactus" parent="." unique_id=700122365 instance=ExtResource("3_sugp2")]
 position = Vector2(-39, 0)
 
 [node name="End Wall" type="Area2D" parent="." unique_id=862778494]
-position = Vector2(-27, 317)
+position = Vector2(-40, 317)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="End Wall" unique_id=799681725]
 shape = SubResource("RectangleShape2D_hjvny")
 
-[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[node name="UI" type="CanvasLayer" parent="." unique_id=1328295589]
+
+[node name="Score" type="Label" parent="UI" unique_id=1785193919]
+offset_left = 21.0
+offset_top = 10.0
+offset_right = 223.0
+offset_bottom = 99.0
+theme_override_font_sizes/font_size = 50
+text = "Score: 0"
+
+[node name="sc_cd" type="Timer" parent="." unique_id=1129523123]
+wait_time = 0.1
+autostart = true
+
+[connection signal="timeout" from="SpawnTime" to="." method="_on_timer_timeout"]
 [connection signal="body_entered" from="End Wall" to="." method="_on_area_2d_body_entered"]
+[connection signal="timeout" from="sc_cd" to="." method="_on_sccd_timeout"]
