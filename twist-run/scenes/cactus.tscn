@@ -1,20 +1,65 @@
 [gd_scene format=3 uid="uid://cyx7yc45xq4gk"]
 
 [ext_resource type="Script" uid="uid://cibbvaja0fva3" path="res://scenes/cactus.gd" id="1_3uwn4"]
-[ext_resource type="Texture2D" uid="uid://c1nx0xk6jww7w" path="res://assets/New Piskel.png" id="1_fy5iu"]
+[ext_resource type="Texture2D" uid="uid://cc2q7fvcsbqk7" path="res://assets/New Piskel (3).png" id="2_3uwn4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iiia4"]
+atlas = ExtResource("2_3uwn4")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f17ax"]
+atlas = ExtResource("2_3uwn4")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t8fcr"]
+atlas = ExtResource("2_3uwn4")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xnkkd"]
+atlas = ExtResource("2_3uwn4")
+region = Rect2(0, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1an2p"]
+atlas = ExtResource("2_3uwn4")
+region = Rect2(0, 128, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_feqkm"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iiia4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f17ax")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t8fcr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xnkkd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1an2p")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 0.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fy5iu"]
-size = Vector2(14, 22)
+size = Vector2(16, 13)
 
 [node name="Cactus" type="CharacterBody2D" unique_id=700122365 groups=["cacti"]]
 scale = Vector2(4, 4)
 collision_mask = 2
 script = ExtResource("1_3uwn4")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=872218265]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=868319893]
 texture_filter = 1
-texture = ExtResource("1_fy5iu")
+sprite_frames = SubResource("SpriteFrames_feqkm")
+frame = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1097496223]
-position = Vector2(0, 5)
+position = Vector2(0, 9.5)
 shape = SubResource("RectangleShape2D_fy5iu")
