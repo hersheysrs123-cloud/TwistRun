@@ -6,6 +6,7 @@ const JUMP_VELOCITY = -1000.0
 
 func _ready() -> void:
 	get_tree().paused = false
+	
 
 func _physics_process(delta: float) -> void:
 	# Gravity.

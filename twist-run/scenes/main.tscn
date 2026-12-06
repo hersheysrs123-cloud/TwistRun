@@ -54,6 +54,11 @@ offset_bottom = 99.0
 theme_override_font_sizes/font_size = 50
 text = "Score: 0"
 
+[node name="Highest" type="Label" parent="UI" unique_id=239652709]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Highest: "
+
 [node name="sc_cd" type="Timer" parent="." unique_id=1129523123]
 wait_time = 0.1
 autostart = true

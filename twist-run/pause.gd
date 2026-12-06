@@ -3,10 +3,17 @@ extends Node2D
 @onready var main = get_tree().root.get_node("main")
 
 func _ready() -> void:
-	pass # Replace with function body.
+	pass
 
 
-func _on_area_2d_body_entered(body: Node2D) -> void:
+func _on_area_2d_body_entered(_body: Node2D) -> void:
+	ScoreSaver.load_score()
+	if main.points > ScoreSaver.highest:
+		ScoreSaver.highest = main.points
+		ScoreSaver.save_score()
+	main.high_score.text = "Highest: " + str(ScoreSaver.highest)
+	main.score.text = "Score: " + str(int(main.points))
+	print(main.points, ", ", ScoreSaver.highest)
 	get_tree().paused = true
 
 # Game Restarter

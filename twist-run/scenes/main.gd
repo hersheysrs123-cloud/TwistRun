@@ -3,7 +3,8 @@ const CACTUS = preload("res://scenes/cactus.tscn")
 
 @onready var timer: Timer = $sc_cd
 @onready var score: Label = $UI/Score
-var points: int = 0
+@onready var high_score: Label = $UI/Highest
+@onready var points = ScoreSaver.points
 var st: float = 1.5
 var end: float = 3.0
 var rateC: float = 1.0
@@ -11,11 +12,13 @@ var rateC: float = 1.0
 
 func _ready() -> void:
 	get_tree().paused = false
+	ScoreSaver.reset_score()
+	high_score.text = "Highest: " + str(ScoreSaver.highest)
 
 @warning_ignore("unused_parameter")
 
 func _process(delta: float) -> void:
-	score.text = "Score: " + str(points)
+	score.text = "Score: " + str(int(points))
 	
 # Cactus Placing function
 func place_cacti():
@@ -38,8 +41,8 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 
 # Score and Cactus Spawn time Calculator
 func _on_sccd_timeout() -> void:
-	points += round(1 * rate)
-	if points % 50 == 0:
+	points += int((round(1 * rate)))
+	if int(points) % 50 == 0:
 		rate += 0.025
 		st = 1.5 * (1 - (rate / (rate + 4)))
 		end = 3.0 * (1 - (rate / (rate + 3.99)))
