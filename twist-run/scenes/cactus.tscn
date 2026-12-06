@@ -48,9 +48,12 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fy5iu"]
-size = Vector2(16, 13)
+size = Vector2(9, 16)
 
-[node name="Cactus" type="CharacterBody2D" unique_id=700122365 groups=["cacti"]]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hjvny"]
+size = Vector2(9, 16)
+
+[node name="Cactus" type="CharacterBody2D" unique_id=598028729 groups=["cacti"]]
 scale = Vector2(4, 4)
 collision_mask = 2
 script = ExtResource("1_3uwn4")
@@ -58,8 +61,16 @@ script = ExtResource("1_3uwn4")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=868319893]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_feqkm")
-frame = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1097496223]
-position = Vector2(0, 9.5)
+position = Vector2(-0.5, 8)
 shape = SubResource("RectangleShape2D_fy5iu")
+disabled = true
+
+[node name="Area2D" type="Area2D" parent="." unique_id=643965031]
+
+[node name="area2dHitbox" type="CollisionShape2D" parent="Area2D" unique_id=738355438]
+position = Vector2(-0.5, 8)
+shape = SubResource("RectangleShape2D_hjvny")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

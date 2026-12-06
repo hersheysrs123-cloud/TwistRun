@@ -26,7 +26,7 @@ func place_cacti():
 	add_child(new_cacti)
 	add_to_group("cacti")
 	anims.frame = randi_range(0, 4)
-	new_cacti.hitboxswitch()
+	#new_cacti.hitboxswitch()
 	$SpawnTime.wait_time = randf_range(st, end)
 
 
