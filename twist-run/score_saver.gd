@@ -9,12 +9,14 @@ var points: int = 0
 func _ready() -> void:
 	load_score()
 
+# Score Saver
 func save_score():
 	var save_file = FileAccess.open(PATH, FileAccess.WRITE)
 	if save_file:
 		save_file.store_32(highest)
 		save_file.close()
-	
+
+# Score Loader
 func load_score():
 	if not FileAccess.file_exists(PATH):
 		highest = 0
@@ -23,7 +25,8 @@ func load_score():
 	if save_file:
 		highest = save_file.get_32()
 		save_file.close()
-		
+
+# Score Resetter
 func reset_score():
 	var save_file = FileAccess.open(PATH, FileAccess.WRITE)
 	if save_file:

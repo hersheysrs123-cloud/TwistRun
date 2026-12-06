@@ -12,7 +12,8 @@ var rateC: float = 1.0
 
 func _ready() -> void:
 	get_tree().paused = false
-	ScoreSaver.reset_score()
+	# Score Reset Dev Toggle
+	# ScoreSaver.reset_score()
 	high_score.text = "Highest: " + str(ScoreSaver.highest)
 
 @warning_ignore("unused_parameter")
