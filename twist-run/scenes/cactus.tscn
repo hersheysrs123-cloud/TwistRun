@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cibbvaja0fva3" path="res://scenes/cactus.gd" id="1_3uwn4"]
 [ext_resource type="Texture2D" uid="uid://cc2q7fvcsbqk7" path="res://assets/New Piskel (3).png" id="2_3uwn4"]
+[ext_resource type="PackedScene" uid="uid://bnpnrfj0urtaa" path="res://pause.tscn" id="3_iiia4"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_iiia4"]
 atlas = ExtResource("2_3uwn4")
@@ -73,4 +74,6 @@ disabled = true
 position = Vector2(-0.5, 8)
 shape = SubResource("RectangleShape2D_hjvny")
 
-[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[node name="pause" parent="." unique_id=389255866 instance=ExtResource("3_iiia4")]
+
+[connection signal="body_entered" from="Area2D" to="pause" method="_on_area_2d_body_entered"]
