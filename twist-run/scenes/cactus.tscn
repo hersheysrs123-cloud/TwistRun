@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://cyx7yc45xq4gk"]
 
-[ext_resource type="Script" uid="uid://cibbvaja0fva3" path="res://scenes/cactus.gd" id="1_3uwn4"]
+[ext_resource type="Script" uid="uid://cibbvaja0fva3" path="res://scripts/cactus.gd" id="1_3uwn4"]
 [ext_resource type="Texture2D" uid="uid://cc2q7fvcsbqk7" path="res://assets/New Piskel (3).png" id="2_3uwn4"]
-[ext_resource type="PackedScene" uid="uid://bnpnrfj0urtaa" path="res://pause.tscn" id="3_iiia4"]
+[ext_resource type="PackedScene" uid="uid://bnpnrfj0urtaa" path="res://scenes/pause.tscn" id="3_iiia4"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_iiia4"]
 atlas = ExtResource("2_3uwn4")

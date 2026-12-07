@@ -1,11 +1,11 @@
 #Ideas
  - [DONE] Track Reversal
- - Pitfalls
+ - [DONE] Spike coming out of the ground
  - Arrows
  - Underground Track
  - Boss Mode
  - Improve Game Quality as Game progresses
  - Infinite Mode
- - Phantom Mode (Decolorisation and arrow replaced by phantom)
+ - Phantom Mode (Decolorisation and arrow replaced by phantom, and pitfalls into the abyss)
  - Evolution Sprites (start from cell, to monkey, to human, to cyborg, to final form, etc.)
  - Evolution Sprites Powerups

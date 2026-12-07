@@ -35,6 +35,7 @@ script=false
 [global_group]
 
 cacti=""
+spikes=""
 
 [input]
 

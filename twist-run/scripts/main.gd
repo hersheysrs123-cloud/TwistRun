@@ -1,7 +1,11 @@
 extends Node2D
-const CACTUS = preload("res://scenes/cactus.tscn")
 
-@onready var mainCac: CharacterBody2D = $Cactus
+const CACTUS = preload("res://scenes/cactus.tscn")
+const SPIKE = preload("res://scenes/spike.tscn")
+@export var Player: CharacterBody2D
+
+@onready var mainCactus: CharacterBody2D = $Cactus
+@onready var mainSpike: CharacterBody2D = $Spike
 @onready var timer: Timer = $sc_cd
 @onready var score: Label = $UI/Score
 @onready var high_score: Label = $UI/Highest
@@ -17,13 +21,15 @@ var st: float = 1.5
 var end: float = 3.0
 var rateC: float = 1.0
 var spin_speed: float = 0.1
+var spawn_pick: int = 0
 @onready var rate: float = 1.0
 
 func _ready() -> void:
 	get_tree().paused = false
 	can_move = false
 	can_jump = true
-	mainCac.hide()
+	mainCactus.hide()
+	mainSpike.hide()
 	# Score Reset Dev Toggle
 	# ScoreSaver.reset_score()
 	high_score.text = "Highest: " + str(ScoreSaver.highest)
@@ -76,17 +82,36 @@ func place_cacti():
 	anims.frame = randi_range(0, 4)
 	$SpawnTime.wait_time = randf_range(st, end)
 
-# Cactus Spawning
+# Spike Placing function
+func place_spikes():
+	var new_spike = SPIKE.instantiate()
+	if switched == false:
+		new_spike.global_position = Vector2(1234.0, 531.0)
+	else:
+		new_spike.global_position = Vector2(-66.0, 531.0)
+	add_child(new_spike)
+	add_to_group("spikes")
+	$SpawnTime.wait_time = randf_range(st, end)
+
+# Obstacle Spawner
 func _on_timer_timeout() -> void:
-	place_cacti()
+	spawn_pick = randi_range(1,2)
+	if spawn_pick == 1:
+		place_cacti()
+	elif spawn_pick == 2:
+		place_spikes()
 
 # Cactus Despawning
 func _on_end_wall_left_body_entered(body: Node2D) -> void:
 	if body.is_in_group("cacti"):
 		body.queue_free()
+	if body.is_in_group("spikes"):
+		body.queue_free()
 
 func _on_end_wall_right_body_entered(body: Node2D) -> void:
 	if body.is_in_group("cacti"):
+		body.queue_free()
+	if body.is_in_group("spikes"):
 		body.queue_free()
 
 # Score and Cactus Spawn time Calculator

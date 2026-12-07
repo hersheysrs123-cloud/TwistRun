@@ -1,7 +1,0 @@
-[gd_scene format=3 uid="uid://bnpnrfj0urtaa"]
-
-[ext_resource type="Script" uid="uid://dwkx7t86puv4w" path="res://pause.gd" id="1_45vjg"]
-
-[node name="pause" type="Node2D" unique_id=389255866]
-process_mode = 3
-script = ExtResource("1_45vjg")
