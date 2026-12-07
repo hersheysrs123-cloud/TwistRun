@@ -4,7 +4,7 @@
  - Arrows
  - Underground Track
  - Boss Mode
- - Improve Game Quality as Game progresses
+ - Improve Game Quality as Game progresses (even obstacles)
  - Infinite Mode
  - Phantom Mode (Decolorisation and arrow replaced by phantom, and pitfalls into the abyss)
  - Evolution Sprites (start from cell, to monkey, to human, to cyborg, to final form, etc.)

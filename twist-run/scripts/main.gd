@@ -60,6 +60,11 @@ func _process(delta: float) -> void:
 		can_move = true
 	if first_time and flip_score < 5:
 		msgbox.text = "Beware-the energy has returned.\nThis warning won't last long next time.\nOne Second Of Invinicibility Granted."
+		
+	if points % 100 == 0:
+		var tween := create_tween()
+		tween.tween_property(score, "scale", Vector2(1.2, 1.2), 0.15)
+		tween.tween_property(score, "scale", Vector2.ONE, 0.15)
 
 # Game Restart
 func restart():

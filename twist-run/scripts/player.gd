@@ -3,6 +3,7 @@ extends CharacterBody2D
 @onready var main = get_parent()
 const SPEED = 300.0
 const JUMP_VELOCITY = -1000.0
+var ducked: bool = false
 
 func _ready() -> void:
 	get_tree().paused = false
@@ -20,9 +21,24 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 
 	# Handle jump.
-	if Input.is_action_pressed("jump") and is_on_floor() and main.can_jump:
+	if Input.is_action_pressed("jump") and is_on_floor() and main.can_jump and !ducked:
 		velocity.y = JUMP_VELOCITY
+		var tween := create_tween()
+		tween.tween_property(self, "scale:y", 1.15, 0.25)
+		tween.tween_property(self, "scale:y", 1.0, 0.25)
+		tween.tween_property(self, "scale:y", 0.8, 0.2)
+		tween.tween_property(self, "scale:y", 1.0, 0.2)
 
+	# Handle duck.
+	if Input.is_action_just_pressed("duck") and main.can_jump:
+		ducked = true
+		velocity.y = SPEED * 0.25
+		duck(0.25)
+	
+	if Input.is_action_just_released("duck"):
+		ducked = false
+		unduck(0.25)
+	
 	# Handle movement.
 	var direction := Input.get_axis("left", "right")
 	if direction and main.can_move:
@@ -31,3 +47,11 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		
 	move_and_slide()
+	
+func duck(duration: float) -> void:
+	var tween := create_tween()
+	tween.tween_property(self, "scale:y", 0.5, duration)
+
+func unduck(duration: float) -> void:
+	var tween := create_tween()
+	tween.tween_property(self, "scale:y", 1.0, duration)
