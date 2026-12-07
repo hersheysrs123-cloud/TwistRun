@@ -78,6 +78,8 @@ func restart():
 func place_cacti():
 	var new_cacti = CACTUS.instantiate()
 	var anims: AnimatedSprite2D = new_cacti.get_node("AnimatedSprite2D")
+	var hitbox: CollisionPolygon2D = new_cacti.get_node("Area2D/area2dHitbox")
+	var collision: CollisionPolygon2D = new_cacti.get_node("CollisionShape2D")
 	if switched == false:
 		new_cacti.global_position = Vector2(1234.0, 531.0)
 	else:
@@ -85,6 +87,72 @@ func place_cacti():
 	add_child(new_cacti)
 	new_cacti.add_to_group("cacti")
 	anims.frame = randi_range(0, 4)
+	if anims.frame == 0:
+		var points0 = PackedVector2Array([
+			Vector2(-5.5, 8.0),
+			Vector2(-5.5, -13.0),
+			Vector2(6.5, -13.0),
+			Vector2(6.5, 8.0)
+		])
+		hitbox.polygon = points0
+		hitbox.position = Vector2(-0.5, 8.0)
+		collision.polygon = points0
+		collision.position = Vector2(-0.5, 8.0)
+	elif anims.frame == 1:
+		var points1 = PackedVector2Array([
+			Vector2(-4.5, 8.0),
+			Vector2(-4.5, -8.0),
+			Vector2(4.5, -8.0),
+			Vector2(4.5, 8.0)
+		])
+		hitbox.polygon = points1
+		hitbox.position = Vector2(-0.5, 8.0)
+		collision.polygon = points1
+		collision.position = Vector2(-0.5, 8.0)
+	elif anims.frame == 2:
+		var points2 = PackedVector2Array([
+			Vector2(-10.5, 8.0),
+			Vector2(-10.5, -13.0),
+			Vector2(1.5, -13.0),
+			Vector2(1.5, -11.0),
+			Vector2(12.5, -11.0),
+			Vector2(12.5, 8.0)
+		])
+		hitbox.polygon = points2
+		hitbox.position = Vector2(-0.5, 8.0)
+		collision.polygon = points2
+		collision.position = Vector2(-0.5, 8.0)
+	elif anims.frame == 3:
+		var points3 = PackedVector2Array([
+			Vector2(-11.5, 8.0),
+			Vector2(-11.5, -8.0),
+			Vector2(-5.5, -8.0),
+			Vector2(-5.5, -12.0),
+			Vector2(6.5, -12.0),
+			Vector2(6.5, -4.0),
+			Vector2(11.5, -4.0),
+			Vector2(11.5, 8.0)
+		])
+		hitbox.polygon = points3
+		hitbox.position = Vector2(-0.5, 8.0)
+		collision.polygon = points3
+		collision.position = Vector2(-0.5, 8.0)
+	else:
+		var points4 = PackedVector2Array([
+			Vector2(-7.5, 8.0),
+			Vector2(-7.5, -3.0),
+			Vector2(-2.5, -3.0),
+			Vector2(-2.5, -9.0),
+			Vector2(4.5, -9.0),
+			Vector2(4.5, 0.0),
+			Vector2(8.5, -0.0),
+			Vector2(8.5, 8.0)
+		])
+		hitbox.polygon = points4
+		hitbox.position = Vector2(-0.5, 8.0)
+		collision.polygon = points4
+		collision.position = Vector2(-0.5, 8.0)
+		
 	$SpawnTime.wait_time = randf_range(st, end)
 
 # Spike Placing function

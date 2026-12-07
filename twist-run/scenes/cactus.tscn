@@ -48,12 +48,6 @@ animations = [{
 "speed": 0.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_fy5iu"]
-size = Vector2(9, 16)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_hjvny"]
-size = Vector2(9, 16)
-
 [node name="Cactus" type="CharacterBody2D" unique_id=598028729 groups=["cacti"]]
 scale = Vector2(4, 4)
 collision_mask = 2
@@ -62,17 +56,18 @@ script = ExtResource("1_3uwn4")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=868319893]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_feqkm")
+frame = 4
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1097496223]
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="." unique_id=1339042201]
 position = Vector2(-0.5, 8)
-shape = SubResource("RectangleShape2D_fy5iu")
+polygon = PackedVector2Array(-8, -9.25, -8, 9.5, 10.25, 9.5, 10.25, -9.25)
 disabled = true
 
 [node name="Area2D" type="Area2D" parent="." unique_id=643965031]
 
-[node name="area2dHitbox" type="CollisionShape2D" parent="Area2D" unique_id=738355438]
+[node name="area2dHitbox" type="CollisionPolygon2D" parent="Area2D" unique_id=1341402122]
 position = Vector2(-0.5, 8)
-shape = SubResource("RectangleShape2D_hjvny")
+polygon = PackedVector2Array(-7.5, 8, -7.5, -3, -2.5, -3, -2.5, -9, 4.5, -9, 4.5, 0, 8.5, 0, 8.5, 8)
 
 [node name="pause" parent="." unique_id=389255866 instance=ExtResource("3_iiia4")]
 
