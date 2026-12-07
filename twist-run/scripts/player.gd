@@ -16,7 +16,7 @@ func _physics_process(delta: float) -> void:
 		return
 		
 	# Gravity.
-	if not is_on_floor() and main.can_move:
+	if not is_on_floor():
 		velocity += get_gravity() * delta
 
 	# Handle jump.
