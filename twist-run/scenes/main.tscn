@@ -4,12 +4,19 @@
 [ext_resource type="PackedScene" uid="uid://dd6f7qvpob33r" path="res://scenes/player.tscn" id="1_o5qli"]
 [ext_resource type="PackedScene" uid="uid://cyx7yc45xq4gk" path="res://scenes/cactus.tscn" id="3_sugp2"]
 [ext_resource type="Texture2D" uid="uid://caovxs6ep6a7i" path="res://assets/The sun.png" id="4_jyhfs"]
+[ext_resource type="Script" uid="uid://dq6kln61n2kf2" path="res://scenes/sun_moon_follow.gd" id="4_tbgi4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8pkhr"]
 size = Vector2(1318, 52)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hjvny"]
 size = Vector2(34.5, 635)
+
+[sub_resource type="Curve2D" id="Curve2D_jyhfs"]
+_data = {
+"points": PackedVector2Array(-658.2332, 954.4382, 658.2332, -954.4382, 19, 466, 0, 0, 0, 0, 1232, 450)
+}
+point_count = 2
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tbgi4"]
 atlas = ExtResource("4_jyhfs")
@@ -138,10 +145,19 @@ text = "Highest: "
 wait_time = 0.1
 autostart = true
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=861267689]
+[node name="Path2D" type="Path2D" parent="." unique_id=1095118525]
+position = Vector2(-107.00001, -18)
+scale = Vector2(1.0560594, 1.0706725)
+curve = SubResource("Curve2D_jyhfs")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Path2D" unique_id=889208302]
+position = Vector2(19, 466)
+rotation = -0.967047
+script = ExtResource("4_tbgi4")
+
+[node name="Sun" type="AnimatedSprite2D" parent="Path2D/PathFollow2D" unique_id=861267689]
 texture_filter = 1
-position = Vector2(517.5, 98.5)
-scale = Vector2(4.59375, 4.59375)
+scale = Vector2(4.265623, 4.265623)
 sprite_frames = SubResource("SpriteFrames_hjvny")
 animation = &"Rotation"
 autoplay = "Rotation"

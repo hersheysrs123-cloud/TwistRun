@@ -4,10 +4,12 @@ const CACTUS = preload("res://scenes/cactus.tscn")
 @onready var timer: Timer = $sc_cd
 @onready var score: Label = $UI/Score
 @onready var high_score: Label = $UI/Highest
+@onready var sun: AnimatedSprite2D = $Path2D/PathFollow2D/Sun
 @onready var points = ScoreSaver.points
 var st: float = 1.5
 var end: float = 3.0
 var rateC: float = 1.0
+var spin_speed: float = 0.1
 @onready var rate: float = 1.0
 
 func _ready() -> void:
@@ -20,7 +22,8 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	score.text = "Score: " + str(int(points))
-	
+	sun.rotation += spin_speed * delta
+		
 # Cactus Placing function
 func place_cacti():
 	var new_cacti = CACTUS.instantiate()
