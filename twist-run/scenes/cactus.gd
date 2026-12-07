@@ -10,6 +10,9 @@ func _ready() -> void:
 	get_tree().paused = false
 	
 func _physics_process(_delta: float) -> void:
-	velocity.x = -SPEED * (main.rate)
+	if main.switched == false:
+		velocity.x = -SPEED * (main.rate)
+	else:
+		velocity.x = SPEED * (main.rate)
 	move_and_slide()
 	

@@ -1,11 +1,14 @@
 extends Node2D
 const CACTUS = preload("res://scenes/cactus.tscn")
 
+@onready var mainCac: CharacterBody2D = $Cactus
 @onready var timer: Timer = $sc_cd
 @onready var score: Label = $UI/Score
 @onready var high_score: Label = $UI/Highest
 @onready var sun: AnimatedSprite2D = $Path2D/PathFollow2D/Sun
 @onready var points = ScoreSaver.points
+var can_move: bool = true
+var switched: bool = false
 var st: float = 1.5
 var end: float = 3.0
 var rateC: float = 1.0
@@ -14,6 +17,8 @@ var spin_speed: float = 0.1
 
 func _ready() -> void:
 	get_tree().paused = false
+	can_move = true
+	mainCac.hide()
 	# Score Reset Dev Toggle
 	# ScoreSaver.reset_score()
 	high_score.text = "Highest: " + str(ScoreSaver.highest)
@@ -23,12 +28,17 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	score.text = "Score: " + str(int(points))
 	sun.rotation += spin_speed * delta
+	if Input.is_action_just_pressed("debug_flip"):
+		switch_dir()
 		
 # Cactus Placing function
 func place_cacti():
 	var new_cacti = CACTUS.instantiate()
 	var anims: AnimatedSprite2D = new_cacti.get_node("AnimatedSprite2D")
-	new_cacti.global_position = Vector2(1234.0, 531.0)
+	if switched == false:
+		new_cacti.global_position = Vector2(1234.0, 531.0)
+	else:
+		new_cacti.global_position = Vector2(-66.0, 531.0)
 	add_child(new_cacti)
 	add_to_group("cacti")
 	anims.frame = randi_range(0, 4)
@@ -50,7 +60,16 @@ func _on_sccd_timeout() -> void:
 		rate += 0.025
 		st = 1.5 * (1 - (rate / (rate + 4)))
 		end = 3.0 * (1 - (rate / (rate + 3.99)))
+
+# Twist 1: Direction Switch
+func switch_dir():
+	get_tree().paused = true
+	switched = !switched
+	await get_tree().create_timer(1.0).timeout
+	get_tree().paused = false
+	print("Switched!")
 		
+
 # Game Restart
 func restart():
 	points = 0
