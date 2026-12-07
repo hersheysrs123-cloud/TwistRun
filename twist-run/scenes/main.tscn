@@ -117,8 +117,10 @@ wait_time = 1.5
 autostart = true
 
 [node name="Cactus" parent="." unique_id=700122365 instance=ExtResource("3_sugp2")]
+position = Vector2(0, -76)
 
 [node name="Spike" parent="." unique_id=55930133 instance=ExtResource("4_tefeu")]
+position = Vector2(-2, -76)
 
 [node name="End Wall Left" type="Area2D" parent="." unique_id=862778494]
 position = Vector2(-100, 317)

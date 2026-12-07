@@ -78,7 +78,7 @@ func place_cacti():
 	else:
 		new_cacti.global_position = Vector2(-66.0, 531.0)
 	add_child(new_cacti)
-	add_to_group("cacti")
+	new_cacti.add_to_group("cacti")
 	anims.frame = randi_range(0, 4)
 	$SpawnTime.wait_time = randf_range(st, end)
 
@@ -90,7 +90,7 @@ func place_spikes():
 	else:
 		new_spike.global_position = Vector2(-66.0, 531.0)
 	add_child(new_spike)
-	add_to_group("spikes")
+	new_spike.add_to_group("spikes")
 	$SpawnTime.wait_time = randf_range(st, end)
 
 # Obstacle Spawner
@@ -130,6 +130,10 @@ func switch_dir():
 	if first_time:
 		await get_tree().create_timer(4.0).timeout
 	await get_tree().create_timer(1.0).timeout
+	for cactus in get_tree().get_nodes_in_group("cacti"):
+		cactus.queue_free()
+	for spike in get_tree().get_nodes_in_group("spikes"):
+		spike.queue_free()
 	msgbox.hide()
 	get_tree().paused = false
 	print("Switched!")

@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 const SPEED = 500.0
 # Spike Collision DEV Toggle
-@onready var test_switch: bool = false
+@onready var test_switch: bool = true
 @onready var sprite = $AnimatedSprite2D
 @onready var hitbox = $Area2D/CollisionShape2D
 @onready var main = get_parent()
