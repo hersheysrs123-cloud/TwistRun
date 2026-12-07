@@ -1,9 +1,10 @@
 #Ideas
- - Track Reversal
+ - [DONE] Track Reversal
  - Pitfalls
  - Arrows
  - Underground Track
  - Boss Mode
+ - Improve Game Quality as Game progresses
  - Infinite Mode
  - Phantom Mode (Decolorisation and arrow replaced by phantom)
  - Evolution Sprites (start from cell, to monkey, to human, to cyborg, to final form, etc.)

@@ -6,9 +6,12 @@ const CACTUS = preload("res://scenes/cactus.tscn")
 @onready var score: Label = $UI/Score
 @onready var high_score: Label = $UI/Highest
 @onready var sun: AnimatedSprite2D = $Path2D/PathFollow2D/Sun
+@onready var msgbox: Label = $UI/MessageBox
 @onready var points = ScoreSaver.points
+var first_time: bool = true
 var flip_score: int = 0
-var can_move: bool = true
+var can_move: bool = false
+var can_jump: bool = true
 var switched: bool = false
 var st: float = 1.5
 var end: float = 3.0
@@ -18,20 +21,39 @@ var spin_speed: float = 0.1
 
 func _ready() -> void:
 	get_tree().paused = false
-	can_move = true
+	can_move = false
+	can_jump = true
 	mainCac.hide()
 	# Score Reset Dev Toggle
 	# ScoreSaver.reset_score()
 	high_score.text = "Highest: " + str(ScoreSaver.highest)
 	flip_score = randi_range(300, 600)
+	msgbox.hide()
 
 @warning_ignore("unused_parameter")
 
 func _process(delta: float) -> void:
 	score.text = "Score: " + str(int(points))
-	sun.rotation += spin_speed * delta
+	if !switched:
+		sun.rotation += spin_speed * delta
+	else:
+		sun.rotation += -spin_speed * delta
 	if Input.is_action_just_pressed("debug_flip") or flip_score < 1:
 		switch_dir()
+		first_time = false
+	if first_time and points == 100:
+		msgbox.show()
+		msgbox.text = "Hmmm... this seems like a boring\nchrome dino ripoff..."
+	if first_time and points == 150:
+		msgbox.text = "Wait! I sense some kind of energy..."
+	if first_time and points == 200:
+		msgbox.text = "Hold on-\nMy second brain cell seems to have activated!"
+	if first_time and points == 250:
+		msgbox.text = "I can move left and right!!! (A / D)\n This is getting interesting..."
+	if points == 250:
+		can_move = true
+	if first_time and flip_score < 5:
+		msgbox.text = "Beware-the energy has returned.\nThis warning won't last long next time.\nOne Second Of Invinicibility Granted."
 
 # Game Restart
 func restart():
@@ -80,7 +102,10 @@ func _on_sccd_timeout() -> void:
 func switch_dir():
 	get_tree().paused = true
 	switched = !switched
+	if first_time:
+		await get_tree().create_timer(4.0).timeout
 	await get_tree().create_timer(1.0).timeout
+	msgbox.hide()
 	get_tree().paused = false
 	print("Switched!")
-	flip_score = randi_range(300, 600)
+	flip_score = randi_range(300, 500)

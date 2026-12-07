@@ -132,19 +132,30 @@ shape = SubResource("RectangleShape2D_hjvny")
 
 [node name="Score" type="Label" parent="UI" unique_id=1785193919]
 offset_left = 10.0
-offset_top = 10.0
 offset_right = 212.0
-offset_bottom = 99.0
+offset_bottom = 89.0
 theme_override_font_sizes/font_size = 50
 text = "Score: 0"
 
 [node name="Highest" type="Label" parent="UI" unique_id=239652709]
 offset_left = 10.0
-offset_top = 80.0
+offset_top = 70.0
 offset_right = 401.0
-offset_bottom = 131.0
+offset_bottom = 121.0
 theme_override_font_sizes/font_size = 30
 text = "Highest: "
+
+[node name="MessageBox" type="Label" parent="UI" unique_id=1807088107]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -392.0
+offset_top = 25.0
+offset_right = 392.0
+offset_bottom = 115.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 30
+horizontal_alignment = 1
 
 [node name="sc_cd" type="Timer" parent="." unique_id=1129523123]
 wait_time = 0.1

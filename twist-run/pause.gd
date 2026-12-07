@@ -15,6 +15,7 @@ func _on_area_2d_body_entered(_body: Node2D) -> void:
 	main.score.text = "Score: " + str(int(main.points))
 	print("Score: ", main.points, ", ", "Highest: ", ScoreSaver.highest)
 	main.can_move = false
+	main.can_jump = false
 	get_tree().paused = true
 	print("Dead. OOF!")
 

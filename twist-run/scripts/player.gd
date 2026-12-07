@@ -10,7 +10,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	# Stop all movement.
-	if !main.can_move:
+	if !main.can_move and !main.can_jump:
 		velocity = Vector2.ZERO
 		move_and_slide()
 		return
@@ -20,7 +20,7 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 
 	# Handle jump.
-	if Input.is_action_pressed("jump") and is_on_floor() and main.can_move:
+	if Input.is_action_pressed("jump") and is_on_floor() and main.can_jump:
 		velocity.y = JUMP_VELOCITY
 
 	# Handle movement.
