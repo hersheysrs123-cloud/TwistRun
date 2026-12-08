@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 const SPEED = 600.0
 # Arrow Collision DEV Toggle
-@onready var test_switch: bool = false
+@onready var test_switch: bool = true
 @onready var sprite = $Sprite2D
 @onready var hitbox = $Area2D/CollisionShape2D
 @onready var main = get_parent()

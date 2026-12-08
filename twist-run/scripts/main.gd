@@ -15,6 +15,7 @@ const ARROW = preload("res://scenes/arrow.tscn")
 @onready var points = ScoreSaver.points
 var first_time: bool = true
 var flip_score: int = 0
+var double_jump: bool = true
 var can_move: bool = false
 var can_jump: bool = true
 var switched: bool = false

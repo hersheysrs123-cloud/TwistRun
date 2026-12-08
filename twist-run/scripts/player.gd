@@ -5,6 +5,7 @@ const SPEED = 300.0
 const JUMP_VELOCITY = -1000.0
 var ducked: bool = false
 var active_tweens: Array[Tween] = []
+var dj_count: int = 2
 
 func _ready() -> void:
 	get_tree().paused = false
@@ -31,6 +32,21 @@ func _physics_process(delta: float) -> void:
 		tween.tween_property(self, "scale:y", 1.0, 0.25)
 		tween.tween_property(self, "scale:y", 0.8, 0.2)
 		tween.tween_property(self, "scale:y", 1.0, 0.2)
+		
+	# Handle double jump.
+	if Input.is_action_just_pressed("jump") and main.double_jump and main.can_jump and !ducked:
+		if is_on_floor(): 
+			dj_count = 2
+		if dj_count > 0:
+			velocity.y = JUMP_VELOCITY
+			var tween := create_tween()
+			active_tweens.append(tween)
+			tween.finished.connect(func(): active_tweens.erase(tween))
+			tween.tween_property(self, "scale:y", 1.15, 0.25)
+			tween.tween_property(self, "scale:y", 1.0, 0.25)
+			tween.tween_property(self, "scale:y", 0.8, 0.2)
+			tween.tween_property(self, "scale:y", 1.0, 0.2)
+			dj_count -= 1
 
 	# Handle duck.
 	if Input.is_action_just_pressed("duck") and main.can_jump:

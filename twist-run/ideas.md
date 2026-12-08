@@ -1,7 +1,8 @@
 #Ideas
  - [DONE] Track Reversal
  - [DONE] Spike coming out of the ground
- - Arrows
+ - [DONE] Arrows
+ - [DONE] Double Jump
  - Underground Track
  - Boss Mode
  - Improve Game Quality as Game progresses (even obstacles)
