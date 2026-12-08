@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://caovxs6ep6a7i" path="res://assets/The sun.png" id="4_jyhfs"]
 [ext_resource type="Script" uid="uid://dq6kln61n2kf2" path="res://scripts/sun_moon_follow.gd" id="4_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://bq450c3aad0mp" path="res://scenes/spike.tscn" id="4_tefeu"]
+[ext_resource type="PackedScene" uid="uid://4wfpf2tajd22" path="res://scenes/arrow.tscn" id="5_o6xl0"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8pkhr"]
 size = Vector2(1318, 52)
@@ -121,6 +122,8 @@ position = Vector2(0, -76)
 
 [node name="Spike" parent="." unique_id=55930133 instance=ExtResource("4_tefeu")]
 position = Vector2(-2, -76)
+
+[node name="Arrow" parent="." unique_id=2134412165 instance=ExtResource("5_o6xl0")]
 
 [node name="End Wall Left" type="Area2D" parent="." unique_id=862778494]
 position = Vector2(-100, 317)

@@ -11,11 +11,11 @@ func _on_area_2d_body_entered(_body: Node2D) -> void:
 	if main.points > ScoreSaver.highest:
 		ScoreSaver.highest = main.points
 		ScoreSaver.save_score()
+		var tween := create_tween()
+		tween.tween_property(main.high_score, "scale", Vector2(1.2, 1.2), 0.15)
+		tween.tween_property(main.high_score, "scale", Vector2.ONE, 0.15)
 	main.high_score.text = "Highest: " + str(ScoreSaver.highest)
 	main.score.text = "Score: " + str(int(main.points))
-	var tween := create_tween()
-	tween.tween_property(main.highest, "scale", Vector2(1.2, 1.2), 0.15)
-	tween.tween_property(main.highest, "scale", Vector2.ONE, 0.15)
 	print("Score: ", main.points, ", ", "Highest: ", ScoreSaver.highest)
 	main.can_move = false
 	main.can_jump = false

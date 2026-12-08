@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://4wfpf2tajd22"]
+
+[ext_resource type="Texture2D" uid="uid://c1nx0xk6jww7w" path="res://assets/New Piskel.png" id="1_2ndhl"]
+[ext_resource type="Script" uid="uid://cn4pl7lwthqr" path="res://scripts/arrow.gd" id="1_q8ifc"]
+[ext_resource type="PackedScene" uid="uid://bnpnrfj0urtaa" path="res://scenes/pause.tscn" id="2_acd0x"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2ndhl"]
+size = Vector2(12, 21)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_acd0x"]
+size = Vector2(12, 21)
+
+[node name="Arrow" type="CharacterBody2D" unique_id=2134412165 groups=["arrows"]]
+rotation = 4.712389
+scale = Vector2(2, 5)
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_q8ifc")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=748823988]
+texture_filter = 1
+texture = ExtResource("1_2ndhl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1872600690]
+position = Vector2(0, 5.5)
+shape = SubResource("RectangleShape2D_2ndhl")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=244641854]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=712846743]
+position = Vector2(0, 5.5)
+shape = SubResource("RectangleShape2D_acd0x")
+
+[node name="pause" parent="." unique_id=389255866 instance=ExtResource("2_acd0x")]
+
+[connection signal="body_entered" from="Area2D" to="pause" method="_on_area_2d_body_entered"]

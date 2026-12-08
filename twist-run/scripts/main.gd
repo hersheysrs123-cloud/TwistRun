@@ -2,6 +2,7 @@ extends Node2D
 
 const CACTUS = preload("res://scenes/cactus.tscn")
 const SPIKE = preload("res://scenes/spike.tscn")
+const ARROW = preload("res://scenes/arrow.tscn")
 @export var Player: CharacterBody2D
 
 @onready var mainCactus: CharacterBody2D = $Cactus
@@ -74,7 +75,7 @@ func restart():
 	rateC = 1.0
 	rate = 1.0
 
-# Cactus Placing function
+# Cactus Placing Function
 func place_cacti():
 	var new_cacti = CACTUS.instantiate()
 	var anims: AnimatedSprite2D = new_cacti.get_node("AnimatedSprite2D")
@@ -155,7 +156,7 @@ func place_cacti():
 		
 	$SpawnTime.wait_time = randf_range(st, end)
 
-# Spike Placing function
+# Spike Placing Function
 func place_spikes():
 	var new_spike = SPIKE.instantiate()
 	if switched == false:
@@ -166,15 +167,31 @@ func place_spikes():
 	new_spike.add_to_group("spikes")
 	$SpawnTime.wait_time = randf_range(st, end)
 
+# Arrow Placing Function
+func place_arrows():
+	var new_arrow = ARROW.instantiate()
+	var spawn_y = randf_range(480.0,580.0)
+	if switched == false:
+		new_arrow.global_position = Vector2(1234.0, spawn_y)
+		new_arrow.rotation = deg_to_rad(270.0)
+	else:
+		new_arrow.global_position = Vector2(-66.0, spawn_y)
+		new_arrow.rotation = deg_to_rad(90.0)
+	add_child(new_arrow)
+	new_arrow.add_to_group("arrows")
+	$SpawnTime.wait_time = randf_range(st, end)
+	
 # Obstacle Spawner
 func _on_timer_timeout() -> void:
-	spawn_pick = randi_range(1,2)
+	spawn_pick = randi_range(1,3)
 	if spawn_pick == 1:
 		place_cacti()
 	elif spawn_pick == 2:
 		place_spikes()
+	elif spawn_pick == 3:
+		place_arrows()
 
-# Cactus Despawning
+# Obstacle Despawning
 func _on_end_wall_left_body_entered(body: Node2D) -> void:
 	if body.is_in_group("cacti"):
 		body.queue_free()
@@ -207,6 +224,8 @@ func switch_dir():
 		cactus.queue_free()
 	for spike in get_tree().get_nodes_in_group("spikes"):
 		spike.queue_free()
+	for arrow in get_tree().get_nodes_in_group("arrows"):
+		arrow.queue_free()
 	msgbox.hide()
 	get_tree().paused = false
 	print("Switched!")

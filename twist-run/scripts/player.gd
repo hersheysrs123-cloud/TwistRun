@@ -4,6 +4,7 @@ extends CharacterBody2D
 const SPEED = 300.0
 const JUMP_VELOCITY = -1000.0
 var ducked: bool = false
+var active_tweens: Array[Tween] = []
 
 func _ready() -> void:
 	get_tree().paused = false
@@ -24,6 +25,8 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_pressed("jump") and is_on_floor() and main.can_jump and !ducked:
 		velocity.y = JUMP_VELOCITY
 		var tween := create_tween()
+		active_tweens.append(tween)
+		tween.finished.connect(func(): active_tweens.erase(tween))
 		tween.tween_property(self, "scale:y", 1.15, 0.25)
 		tween.tween_property(self, "scale:y", 1.0, 0.25)
 		tween.tween_property(self, "scale:y", 0.8, 0.2)
@@ -47,11 +50,21 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		
 	move_and_slide()
-	
+
+# Duck
 func duck(duration: float) -> void:
+	clear_tweens()
 	var tween := create_tween()
 	tween.tween_property(self, "scale:y", 0.5, duration)
 
+# Revert back to normal
 func unduck(duration: float) -> void:
 	var tween := create_tween()
 	tween.tween_property(self, "scale:y", 1.0, duration)
+
+# Clear All Tweens
+func clear_tweens():
+	for tween in active_tweens:
+		if tween and tween.is_valid():
+			tween.kill()
+	active_tweens.clear()
