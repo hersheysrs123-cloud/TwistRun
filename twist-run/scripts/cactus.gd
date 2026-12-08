@@ -15,8 +15,8 @@ func _ready() -> void:
 	
 func _physics_process(_delta: float) -> void:
 	if main.switched == false:
-		velocity.x = -SPEED * (main.rate)
+		velocity.x = -SPEED * (main.rate_S)
 	else:
-		velocity.x = SPEED * (main.rate)
+		velocity.x = SPEED * (main.rate_S)
 	move_and_slide()
 	

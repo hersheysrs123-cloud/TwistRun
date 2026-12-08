@@ -13,22 +13,23 @@ const ARROW = preload("res://scenes/arrow.tscn")
 @onready var sun: AnimatedSprite2D = $Path2D/PathFollow2D/Sun
 @onready var msgbox: Label = $UI/MessageBox
 @onready var points = ScoreSaver.points
+var C_points: float = 0.0
 var first_time: bool = true
 var flip_score: int = 0
-var double_jump: bool = true
-var can_move: bool = false
+var double_jump: bool = true	# CHANGE TO FALSE LATER
+var can_move: bool = true	# CHANGE TO FALSE LATER
 var can_jump: bool = true
 var switched: bool = false
 var st: float = 1.5
 var end: float = 3.0
-var rateC: float = 1.0
 var spin_speed: float = 0.1
 var spawn_pick: int = 0
 @onready var rate: float = 1.0
+@onready var rate_S: float = 1.0
 
 func _ready() -> void:
 	get_tree().paused = false
-	can_move = false
+	can_move = true	# CHANGE TO FALSE LATER
 	can_jump = true
 	mainCactus.hide()
 	mainSpike.hide()
@@ -71,10 +72,11 @@ func _process(delta: float) -> void:
 # Game Restart
 func restart():
 	points = 0
+	C_points = 0.0
 	st = 1.5
 	end = 3.0
-	rateC = 1.0
 	rate = 1.0
+	rate_S = 1.0
 
 # Cactus Placing Function
 func place_cacti():
@@ -207,12 +209,19 @@ func _on_end_wall_right_body_entered(body: Node2D) -> void:
 
 # Score and Cactus Spawn time Calculator
 func _on_sccd_timeout() -> void:
-	points += int((round(1 * rate)))
+	for i in range(points, C_points):
+		if points < C_points:
+			points += 1
+			if int(points) % 50 == 0:
+				rate = snapped(rate, 0.001) + 0.025
+				rate_S = rate
+				if rate_S > 6.0:
+					rate_S = 6.0
+				print("Rate: ", rate, ", Speed Rate: ", rate_S)
+				st = 1.5 * (1 - (rate_S / (rate_S + 4)))
+				end = 3.0 * (1 - (rate_S / (rate_S + 3.99)))
+	C_points += int((round(1 * rate)))
 	flip_score -= int((round(1 * rate)))
-	if int(points) % 50 == 0:
-		rate += 0.025
-		st = 1.5 * (1 - (rate / (rate + 4)))
-		end = 3.0 * (1 - (rate / (rate + 3.99)))
 
 # Twist 1: Direction Switch
 func switch_dir():

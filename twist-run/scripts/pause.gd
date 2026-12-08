@@ -5,7 +5,6 @@ extends Node2D
 func _ready() -> void:
 	pass
 
-
 func _on_area_2d_body_entered(_body: Node2D) -> void:
 	ScoreSaver.load_score()
 	if main.points > ScoreSaver.highest:

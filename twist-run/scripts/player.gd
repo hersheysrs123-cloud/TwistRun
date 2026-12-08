@@ -10,7 +10,13 @@ var dj_count: int = 2
 func _ready() -> void:
 	get_tree().paused = false
 	
-
+func _process(delta) -> void:
+	# Pause
+	if Input.is_action_just_pressed("Pause"):
+		get_tree().paused = !get_tree().paused
+		main.can_move = !main.can_move
+		main.can_jump = !main.can_jump
+	
 func _physics_process(delta: float) -> void:
 	# Stop all movement.
 	if !main.can_move and !main.can_jump:

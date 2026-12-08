@@ -15,9 +15,9 @@ func _ready() -> void:
 	
 func _physics_process(_delta: float) -> void:
 	if main.switched == false:
-		velocity.x = -SPEED * (main.rate)
+		velocity.x = -SPEED * (main.rate_S)
 	else:
-		velocity.x = SPEED * (main.rate)
+		velocity.x = SPEED * (main.rate_S)
 	var distance = main.Player.global_position.distance_to(self.global_position)
 	#print(distance, velocity.x)
 	if distance / -velocity.x < 0.75 or distance / velocity.x > -0.75:
