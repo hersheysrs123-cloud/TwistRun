@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
 @onready var main = get_parent()
+@onready var pauseButton: Button = $"../UI/PauseButton"
 const SPEED = 300.0
 const JUMP_VELOCITY = -1000.0
 var ducked: bool = false
@@ -10,7 +11,7 @@ var dj_count: int = 2
 func _ready() -> void:
 	get_tree().paused = false
 	
-func _process(delta) -> void:
+func _process(_delta: float) -> void:
 	# Pause
 	if Input.is_action_just_pressed("Pause"):
 		get_tree().paused = !get_tree().paused
@@ -90,3 +91,14 @@ func clear_tweens():
 		if tween and tween.is_valid():
 			tween.kill()
 	active_tweens.clear()
+
+# Pause Button
+func _on_pause_button_pressed() -> void:
+	var tween := create_tween()
+	pauseButton.pivot_offset = Vector2(204, 54) / 2.0
+	tween.tween_property(pauseButton, "scale", Vector2(0.85, 0.85), 0.15)
+	tween.tween_property(pauseButton, "scale", Vector2(1.05, 1.05), 0.15)
+	tween.tween_property(pauseButton, "scale", Vector2(1, 1), 0.15)
+	get_tree().paused = !get_tree().paused
+	main.can_move = !main.can_move
+	main.can_jump = !main.can_jump

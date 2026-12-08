@@ -7,12 +7,57 @@
 [ext_resource type="Script" uid="uid://dq6kln61n2kf2" path="res://scripts/sun_moon_follow.gd" id="4_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://bq450c3aad0mp" path="res://scenes/spike.tscn" id="4_tefeu"]
 [ext_resource type="PackedScene" uid="uid://4wfpf2tajd22" path="res://scenes/arrow.tscn" id="5_o6xl0"]
+[ext_resource type="FontFile" uid="uid://1s83fuxn630v" path="res://VCR_OSD_MONO_1.001.ttf" id="6_tipki"]
+[ext_resource type="PackedScene" uid="uid://bnpnrfj0urtaa" path="res://scenes/pause.tscn" id="9_85g3d"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8pkhr"]
 size = Vector2(1318, 52)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hjvny"]
 size = Vector2(34.5, 635)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_trceg"]
+bg_color = Color(0.21176471, 0.45882353, 0.8117647, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0, 0.7529412, 1, 1)
+border_blend = true
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eb6dy"]
+bg_color = Color(0.043137256, 0.3529412, 0.85882354, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0.35686275, 0.6392157, 0.9882353, 1)
+border_blend = true
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_color = Color(0, 0.64705884, 1, 0.6)
+shadow_size = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_choun"]
+bg_color = Color(0.043137256, 0.3529412, 0.85882354, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.35686275, 0.6392157, 0.9882353, 1)
+border_blend = true
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_color = Color(0, 0.64705884, 1, 0.6)
+shadow_size = 6
 
 [sub_resource type="Curve2D" id="Curve2D_jyhfs"]
 _data = {
@@ -166,6 +211,25 @@ grow_horizontal = 2
 theme_override_font_sizes/font_size = 30
 horizontal_alignment = 1
 
+[node name="PauseButton" type="Button" parent="UI" unique_id=1598261255]
+process_mode = 3
+anchors_preset = -1
+anchor_left = 0.89500004
+anchor_top = 0.072000004
+anchor_right = 0.89500004
+anchor_bottom = 0.072000004
+offset_left = -102.04004
+offset_top = -26.656002
+offset_right = 101.95996
+offset_bottom = 27.343998
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("6_tipki")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_trceg")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_eb6dy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_choun")
+text = "Pause ||"
+
 [node name="sc_cd" type="Timer" parent="." unique_id=1129523123]
 wait_time = 0.1
 autostart = true
@@ -187,7 +251,11 @@ sprite_frames = SubResource("SpriteFrames_hjvny")
 animation = &"Rotation"
 autoplay = "Rotation"
 
+[node name="pause" parent="." unique_id=389255866 instance=ExtResource("9_85g3d")]
+position = Vector2(929, 20)
+
 [connection signal="timeout" from="SpawnTime" to="." method="_on_timer_timeout"]
 [connection signal="body_entered" from="End Wall Left" to="." method="_on_end_wall_left_body_entered"]
 [connection signal="body_entered" from="End Wall Right" to="." method="_on_end_wall_right_body_entered"]
+[connection signal="pressed" from="UI/PauseButton" to="Player" method="_on_pause_button_pressed"]
 [connection signal="timeout" from="sc_cd" to="." method="_on_sccd_timeout"]

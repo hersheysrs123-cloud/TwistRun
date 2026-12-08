@@ -12,6 +12,7 @@ const ARROW = preload("res://scenes/arrow.tscn")
 @onready var high_score: Label = $UI/Highest
 @onready var sun: AnimatedSprite2D = $Path2D/PathFollow2D/Sun
 @onready var msgbox: Label = $UI/MessageBox
+@onready var pauseButton: Button = $UI/PauseButton
 @onready var points = ScoreSaver.points
 var C_points: float = 0.0
 var first_time: bool = true
