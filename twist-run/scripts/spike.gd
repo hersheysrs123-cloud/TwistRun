@@ -1,8 +1,7 @@
 extends CharacterBody2D
 
 const SPEED = 500.0
-# Spike Collision DEV Toggle
-@onready var test_switch: bool = true
+
 @onready var sprite = $AnimatedSprite2D
 @onready var hitbox = $Area2D/CollisionShape2D
 @onready var main = get_parent()
@@ -10,7 +9,7 @@ const SPEED = 500.0
 func _ready() -> void:
 	get_tree().paused = false
 	self.hide()
-	if test_switch:
+	if !main.obstacle_collisions:
 		hitbox.set_deferred("disabled", "true")
 	
 func _physics_process(_delta: float) -> void:

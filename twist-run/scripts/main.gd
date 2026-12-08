@@ -14,6 +14,9 @@ const ARROW = preload("res://scenes/arrow.tscn")
 @onready var msgbox: Label = $UI/MessageBox
 @onready var pauseButton: Button = $UI/PauseButton
 @onready var points = ScoreSaver.points
+# Obstacle Collisions Dev Toggle 
+@onready var obstacle_collisions: bool = false	# CHANGE TO TRUE LATER
+
 var C_points: float = 0.0
 var first_time: bool = true
 var flip_score: int = 0
@@ -30,7 +33,8 @@ var spawn_pick: int = 0
 
 func _ready() -> void:
 	get_tree().paused = false
-	can_move = true	# CHANGE TO FALSE LATER
+	can_move = true # CHANGE TO FALSE LATER
+	double_jump = true # CHANGE TO FALSE LATER
 	can_jump = true
 	mainCactus.hide()
 	mainSpike.hide()
@@ -64,8 +68,13 @@ func _process(delta: float) -> void:
 		can_move = true
 	if first_time and flip_score < 5:
 		msgbox.text = "Beware-the energy has returned.\nThis warning won't last long next time.\nOne Second Of Invinicibility Granted."
-		
-	if points % 100 == 0:
+	
+	if first_time and points == 1000:
+		msgbox.text = "I can double jump..?"
+	if points == 1000:
+		double_jump = true
+
+	if points % 100 == 0 and points != 0:
 		var tween := create_tween()
 		tween.tween_property(score, "scale", Vector2(1.2, 1.2), 0.15)
 		tween.tween_property(score, "scale", Vector2.ONE, 0.15)

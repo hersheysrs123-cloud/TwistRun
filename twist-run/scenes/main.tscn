@@ -169,6 +169,7 @@ position = Vector2(0, -76)
 position = Vector2(-2, -76)
 
 [node name="Arrow" parent="." unique_id=2134412165 instance=ExtResource("5_o6xl0")]
+position = Vector2(0, -40)
 
 [node name="End Wall Left" type="Area2D" parent="." unique_id=862778494]
 position = Vector2(-100, 317)
