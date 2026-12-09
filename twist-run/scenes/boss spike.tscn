@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://xrndedrt4hxr"]
+
+[ext_resource type="Script" uid="uid://buhe67era3dau" path="res://scripts/boss_spike.gd" id="1_qpcg2"]
+
+[sub_resource type="Gradient" id="Gradient_m5i7y"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_4kkau"]
+gradient = SubResource("Gradient_m5i7y")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hjvny"]
+size = Vector2(64, 64)
+
+[node name="Area2D" type="Area2D" unique_id=1750784408]
+scale = Vector2(0.625, 2.125)
+script = ExtResource("1_qpcg2")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1484360229]
+texture = SubResource("GradientTexture2D_4kkau")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1625933120]
+shape = SubResource("RectangleShape2D_hjvny")

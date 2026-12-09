@@ -10,6 +10,10 @@
 [ext_resource type="FontFile" uid="uid://1s83fuxn630v" path="res://VCR_OSD_MONO_1.001.ttf" id="6_tipki"]
 [ext_resource type="PackedScene" uid="uid://bnpnrfj0urtaa" path="res://scenes/pause.tscn" id="9_85g3d"]
 [ext_resource type="Texture2D" uid="uid://c5tn76rmqvcsd" path="res://assets/New Piskel (4).png" id="10_choun"]
+[ext_resource type="PackedScene" uid="uid://b3oqs03ksio7s" path="res://scenes/ boss.tscn" id="11_ya4ey"]
+[ext_resource type="PackedScene" uid="uid://cpg50uyf4ngiy" path="res://scenes/bomb.tscn" id="12_a8y0u"]
+[ext_resource type="PackedScene" uid="uid://dqeu8lgboop14" path="res://scenes/drone.tscn" id="13_jkv2x"]
+[ext_resource type="PackedScene" uid="uid://xrndedrt4hxr" path="res://scenes/boss spike.tscn" id="14_jbj1t"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8pkhr"]
 size = Vector2(1318, 52)
@@ -280,6 +284,22 @@ texture_filter = 1
 scale = Vector2(10, 10)
 texture = ExtResource("10_choun")
 
+[node name="Boss" parent="." unique_id=704862676 instance=ExtResource("11_ya4ey")]
+position = Vector2(-264.99997, -4.9999995)
+
+[node name="boss_attack" type="Timer" parent="." unique_id=1146521714]
+
+[node name="bomb" parent="." unique_id=1681356943 instance=ExtResource("12_a8y0u")]
+position = Vector2(-65, -104)
+
+[node name="drone" parent="." unique_id=56047064 instance=ExtResource("13_jkv2x")]
+position = Vector2(-115, -102)
+scale = Vector2(0.5, 0.5)
+
+[node name="boss_spike" parent="." unique_id=1750784408 instance=ExtResource("14_jbj1t")]
+position = Vector2(-165, -99)
+scale = Vector2(0.3125, 1.0625)
+
 [connection signal="timeout" from="SpawnTime" to="." method="_on_timer_timeout"]
 [connection signal="body_entered" from="End Wall Left" to="." method="_on_end_wall_left_body_entered"]
 [connection signal="body_entered" from="End Wall Right" to="." method="_on_end_wall_right_body_entered"]
@@ -287,3 +307,4 @@ texture = ExtResource("10_choun")
 [connection signal="timeout" from="sc_cd" to="." method="_on_sccd_timeout"]
 [connection signal="body_entered" from="Area2D" to="." method="_on_dropdown_body_entered"]
 [connection signal="screen_exited" from="Area2D/VisibleOnScreenNotifier2D" to="Area2D" method="queue_free"]
+[connection signal="timeout" from="boss_attack" to="." method="_on_boss_attack_timeout"]

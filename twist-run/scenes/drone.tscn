@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dqeu8lgboop14"]
+
+[ext_resource type="PackedScene" uid="uid://dnr3treg2jw8p" path="res://scenes/drone bullet.tscn" id="1_dil0n"]
+
+[sub_resource type="Gradient" id="Gradient_wymg3"]
+offsets = PackedFloat32Array(0, 0.540146, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.5343832, 0.46668178, 0.83594793, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_6bl7j"]
+gradient = SubResource("Gradient_wymg3")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a4ckr"]
+size = Vector2(64, 64)
+
+[node name="Area2D" type="Area2D" unique_id=56047064]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1777402939]
+texture = SubResource("GradientTexture2D_6bl7j")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2124044372]
+shape = SubResource("RectangleShape2D_a4ckr")
+
+[node name="Area2D" parent="." unique_id=1432473099 instance=ExtResource("1_dil0n")]

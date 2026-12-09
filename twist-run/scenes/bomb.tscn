@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cpg50uyf4ngiy"]
+
+[ext_resource type="Script" uid="uid://5lrg3hccudf" path="res://scripts/bomb.gd" id="1_4kkau"]
+
+[sub_resource type="Gradient" id="Gradient_8pkhr"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0.33941606, 0.46350366, 0.55474454, 0.6386861)
+colors = PackedColorArray(5.026321e-06, 0.41336182, 0.53415745, 1, 0, 0, 0, 1, 1, 1, 1, 1, 7.02709e-06, 0.5779039, 0.7467833, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_hjvny"]
+gradient = SubResource("Gradient_8pkhr")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_a4ckr"]
+radius = 32.0
+
+[node name="Area2D" type="Area2D" unique_id=1681356943]
+scale = Vector2(0.5, 0.5)
+script = ExtResource("1_4kkau")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=746911167]
+texture = SubResource("GradientTexture2D_hjvny")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1615502238]
+shape = SubResource("CircleShape2D_a4ckr")

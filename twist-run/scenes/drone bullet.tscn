@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dnr3treg2jw8p"]
+
+[ext_resource type="Texture2D" uid="uid://dg3stg7bih3br" path="res://icon.svg" id="1_2p4yr"]
+[ext_resource type="Script" uid="uid://cojfhk4cd0ry2" path="res://scripts/drone_bullet.gd" id="1_mhudg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hjvny"]
+size = Vector2(128, 128)
+
+[node name="Area2D" type="Area2D" unique_id=1432473099]
+scale = Vector2(0.2, 0.2)
+script = ExtResource("1_mhudg")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1277404875]
+texture = ExtResource("1_2p4yr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=575129426]
+shape = SubResource("RectangleShape2D_hjvny")

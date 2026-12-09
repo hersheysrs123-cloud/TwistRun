@@ -4,6 +4,8 @@ extends Node2D
 const CACTUS = preload("res://scenes/cactus.tscn")
 const SPIKE = preload("res://scenes/spike.tscn")
 const ARROW = preload("res://scenes/arrow.tscn")
+const BOMB = preload("res://scenes/bomb.tscn")
+const B_SPIKE = preload("res://scenes/boss spike.tscn")
 
 @export var Player: CharacterBody2D
 
@@ -20,6 +22,12 @@ const ARROW = preload("res://scenes/arrow.tscn")
 @onready var pauseButton: Button = $UI/PauseButton
 @onready var escapeBox: Area2D = $Area2D
 @onready var stamp: Sprite2D = $Stamp
+
+@onready var boss: CharacterBody2D = $Boss
+@onready var boss_timer: Timer = $boss_attack
+@onready var bomb: Area2D = $bomb
+@onready var drone: Area2D = $drone
+@onready var boss_spike: Area2D = $boss_spike
 
 # Score Variable
 @onready var points = ScoreSaver.points
@@ -49,7 +57,7 @@ var spawn_pick: int = 0
 @onready var obstacle_collisions: bool = false	# CHANGE TO TRUE LATER
 
 # Teleportation Threshold (DEBUG)
-var tp_threshold: int = 9500
+var tp_threshold: int = 9900
 
 # Underground Esacpe
 var escape_threshold: int = 0
@@ -57,6 +65,9 @@ var underground_escaped: bool = false
 
 # Boss Mode
 var boss_mode: bool = false
+var attacks: int = 4
+var drones: int = 5
+var C_attack: int = 0
 
 func _ready() -> void:
 	# Set Initial Game Rules
@@ -80,6 +91,7 @@ func _ready() -> void:
 	high_score.text = "Highest: " + str(ScoreSaver.highest)
 	msgbox.hide()
 	stamp.hide()
+	boss.hide()
 	
 	# Score threshold for the first Switch
 	flip_score = randi_range(300, 600)
@@ -139,7 +151,7 @@ func _process(delta: float) -> void:
 		tween.tween_property(score, "scale", Vector2.ONE, 0.15)
 	
 	# Underground Escape Box spawn trigger based on threshold
-	if escapeBox and points > escape_threshold:
+	if escapeBox and points > escape_threshold and points < 6500:
 		if !switched:
 			escapeBox.position.x -= 5
 			switching_allowed = false
@@ -151,6 +163,10 @@ func _process(delta: float) -> void:
 	if points >= 10000 and !boss_mode:
 		boss_mode = true
 		activate_boss()
+	
+	if points >= 9500:
+		switching_allowed = false
+		switched = false
 		
 # Game Restart
 func restart():
@@ -329,13 +345,11 @@ func _on_sccd_timeout() -> void:
 			# Difficulty Increase
 			if int(points) % 50 == 0:
 				rate = snapped(rate, 0.001) + 0.025
-				if rate_S > 6.0:
-					rate_S = 6.0
+				if rate < 5.025:
+					rate_S = rate
 				# Underground Score Bonus
 				elif underground_escaped:
 					rate_S = rate - 1
-				else:
-					rate_S = rate
 				print("Rate: ", rate, ", Speed Rate: ", rate_S)
 				# Obstacle Spawn Time Calculator
 				st = 1.5 * (1 - (rate_S / (rate_S + 4)))
@@ -401,10 +415,47 @@ func _on_dropdown_body_entered(_body: Node2D) -> void:
 
 # BOSS MODE 😈
 func activate_boss():
-	print("BOSS MODE")
+	print("BOSS MODE 😈")
 	obstacle_collisions = false
 	spawning_allowed = false
 	switching_allowed = false
 	switched = false
 	timer.one_shot = false
 	timer.stop()
+	points = 10000
+	score.scale = Vector2.ONE
+	boss.global_position = Vector2(916.0, 435.0)
+	boss.show()
+	boss_timer.start(5)
+
+# Boss Attack Cooldown
+func _on_boss_attack_timeout() -> void:
+	if drones < 1:
+		attacks = 3
+	C_attack = randi_range(2, 2)#attacks)
+	if C_attack == 1:
+		for i in range(10):
+			let_it_rain()
+			await get_tree().create_timer(0.25).timeout
+	if C_attack == 2:
+		for i in range(5):
+			spike_barrage()
+			await get_tree().create_timer(0.25).timeout
+
+func let_it_rain():
+	var new_bomb = BOMB.instantiate()
+	var spawn_x: float = randf_range(70, 700)
+	new_bomb.global_position = Vector2(spawn_x, -10.0)
+	add_child(new_bomb)
+
+func spike_barrage():
+	var new_b_spike = B_SPIKE.instantiate()
+	var spawn_x: float = randf_range(70, 700)
+	new_b_spike.global_position = Vector2(spawn_x, 640)
+	add_child(new_b_spike)
+	var tween := create_tween()
+	tween.tween_property(new_b_spike, "scale:y", 4.0, 0.25)
+	await get_tree().create_timer(3).timeout
+	new_b_spike.queue_free()
+	
+	

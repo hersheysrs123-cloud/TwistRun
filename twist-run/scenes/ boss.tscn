@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://b3oqs03ksio7s"]
+
+[ext_resource type="Texture2D" uid="uid://cvhlgkuejmelv" path="res://assets/Rabbit_Brown_Idle.png" id="1_a8ry8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a8ry8"]
+atlas = ExtResource("1_a8ry8")
+region = Rect2(0, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_acxrv"]
+atlas = ExtResource("1_a8ry8")
+region = Rect2(128, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_acuoo"]
+atlas = ExtResource("1_a8ry8")
+region = Rect2(256, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q2bjr"]
+atlas = ExtResource("1_a8ry8")
+region = Rect2(384, 128, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hjvny"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a8ry8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_acxrv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_acuoo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q2bjr")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_a4ckr"]
+radius = 6.5999994
+height = 16.0
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=704862676]
+scale = Vector2(10, 10)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1751935182]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_hjvny")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=982012557]
+position = Vector2(-0.4, 11)
+shape = SubResource("CapsuleShape2D_a4ckr")
