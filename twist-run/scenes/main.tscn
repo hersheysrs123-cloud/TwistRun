@@ -136,6 +136,9 @@ animations = [{
 "speed": 6.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a4ckr"]
+size = Vector2(40, 42)
+
 [node name="main" type="Node2D" unique_id=935455958 node_paths=PackedStringArray("Player")]
 script = ExtResource("1_0wfyh")
 Player = NodePath("Player")
@@ -255,8 +258,26 @@ autoplay = "Rotation"
 [node name="pause" parent="." unique_id=389255866 instance=ExtResource("9_85g3d")]
 position = Vector2(929, 20)
 
+[node name="Area2D" type="Area2D" parent="." unique_id=1837115556]
+position = Vector2(1170, 595)
+scale = Vector2(3, 3)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=219420897]
+position = Vector2(20, 19)
+shape = SubResource("RectangleShape2D_a4ckr")
+
+[node name="ColorRect" type="ColorRect" parent="Area2D" unique_id=674355972]
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0.20784314, 0.49803922, 1, 1)
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="Area2D" unique_id=337815669]
+rect = Rect2(-10, -10, 60.333344, 58.666656)
+
 [connection signal="timeout" from="SpawnTime" to="." method="_on_timer_timeout"]
 [connection signal="body_entered" from="End Wall Left" to="." method="_on_end_wall_left_body_entered"]
 [connection signal="body_entered" from="End Wall Right" to="." method="_on_end_wall_right_body_entered"]
 [connection signal="pressed" from="UI/PauseButton" to="Player" method="_on_pause_button_pressed"]
 [connection signal="timeout" from="sc_cd" to="." method="_on_sccd_timeout"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_dropdown_body_entered"]
+[connection signal="screen_exited" from="Area2D/VisibleOnScreenNotifier2D" to="Area2D" method="queue_free"]

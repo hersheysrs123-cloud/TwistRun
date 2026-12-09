@@ -59,11 +59,11 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("duck") and main.can_jump:
 		ducked = true
 		velocity.y = SPEED * 0.25
-		duck(0.25)
+		duck(0.15)
 	
 	if Input.is_action_just_released("duck"):
 		ducked = false
-		unduck(0.25)
+		unduck(0.15)
 	
 	# Handle movement.
 	var direction := Input.get_axis("left", "right")
