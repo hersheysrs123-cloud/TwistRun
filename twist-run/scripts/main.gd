@@ -19,6 +19,7 @@ const ARROW = preload("res://scenes/arrow.tscn")
 @onready var msgbox: Label = $UI/MessageBox
 @onready var pauseButton: Button = $UI/PauseButton
 @onready var escapeBox: Area2D = $Area2D
+@onready var stamp: Sprite2D = $Stamp
 
 # Score Variable
 @onready var points = ScoreSaver.points
@@ -28,6 +29,7 @@ var double_jump: bool = true	# CHANGE TO FALSE LATER
 var can_move: bool = true	# CHANGE TO FALSE LATER
 var can_jump: bool = true
 var switched: bool = false
+var just_switched: bool = false
 var spawning_allowed: bool = true
 var switching_allowed: bool = true
 var first_time: bool = true
@@ -74,6 +76,7 @@ func _ready() -> void:
 	
 	high_score.text = "Highest: " + str(ScoreSaver.highest)
 	msgbox.hide()
+	stamp.hide()
 	
 	# Score threshold for the first Switch
 	flip_score = randi_range(300, 600)
@@ -333,11 +336,13 @@ func switch_dir():
 	get_tree().paused = true
 	switched = !switched
 	
+	# Switch! Stamp
+	player.animate_stamp()
+	
 	# First time gets longer invincibility
 	if first_time:
 		await get_tree().create_timer(4.0).timeout
 	await get_tree().create_timer(1.0).timeout
-	
 	# Clear all obstacles
 	for cactus in get_tree().get_nodes_in_group("cacti"):
 		cactus.queue_free()
@@ -349,6 +354,7 @@ func switch_dir():
 	msgbox.hide()
 	get_tree().paused = false
 	print("Switched!")
+	stamp.hide()
 	
 	# Recalculate threshold for next switch
 	flip_score = randi_range(300, 500)

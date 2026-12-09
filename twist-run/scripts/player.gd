@@ -107,3 +107,22 @@ func _on_pause_button_pressed() -> void:
 	get_tree().paused = !get_tree().paused
 	main.can_move = !main.can_move
 	main.can_jump = !main.can_jump
+
+# Switch! Stamp
+func animate_stamp():
+	# Random Coordinates
+	main.stamp.show()
+	var x_pos: float = randf_range(176.0, 1000.0)
+	main.stamp.position = Vector2(x_pos, randf_range(200.0, 375.0))
+	main.stamp.scale = Vector2(14, 14)
+	# Rotation based on X position (purely aesthetic)
+	if x_pos > 576.0:
+		main.stamp.rotation = deg_to_rad(randf_range(1, 15))
+	elif x_pos < 576.0:
+		main.stamp.rotation = deg_to_rad(randf_range(-15, -1))
+	else:
+		main.stamp.rotation = deg_to_rad(0)
+	# Stamp Animation
+	var tween := create_tween()
+	tween.tween_property(main.stamp, "scale", Vector2(8.5, 8.5), 0.1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tween.tween_property(main.stamp, "scale", Vector2(10, 10), 0.1).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
