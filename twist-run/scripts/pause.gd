@@ -6,10 +6,13 @@ func _ready() -> void:
 	pass
 
 func _on_area_2d_body_entered(_body: Node2D) -> void:
+	# Load Scores
 	ScoreSaver.load_score()
+	# Compare score to highest score
 	if main.points > ScoreSaver.highest:
 		ScoreSaver.highest = main.points
 		ScoreSaver.save_score()
+		# New Highest animation
 		var tween := create_tween()
 		tween.tween_property(main.high_score, "scale", Vector2(1.2, 1.2), 0.15)
 		tween.tween_property(main.high_score, "scale", Vector2.ONE, 0.15)

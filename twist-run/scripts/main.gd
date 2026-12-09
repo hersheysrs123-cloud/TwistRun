@@ -1,10 +1,13 @@
 extends Node2D
 
+# Preloaded Scenes for Instantiation
 const CACTUS = preload("res://scenes/cactus.tscn")
 const SPIKE = preload("res://scenes/spike.tscn")
 const ARROW = preload("res://scenes/arrow.tscn")
+
 @export var Player: CharacterBody2D
 
+# Declare Nodes From Scene
 @onready var player: CharacterBody2D = $Player
 @onready var mainCactus: CharacterBody2D = $Cactus
 @onready var mainSpike: CharacterBody2D = $Spike
@@ -16,7 +19,29 @@ const ARROW = preload("res://scenes/arrow.tscn")
 @onready var msgbox: Label = $UI/MessageBox
 @onready var pauseButton: Button = $UI/PauseButton
 @onready var escapeBox: Area2D = $Area2D
+
+# Score Variable
 @onready var points = ScoreSaver.points
+
+# Booleans for Game Rules
+var double_jump: bool = true	# CHANGE TO FALSE LATER
+var can_move: bool = true	# CHANGE TO FALSE LATER
+var can_jump: bool = true
+var switched: bool = false
+var spawning_allowed: bool = true
+var switching_allowed: bool = true
+var first_time: bool = true
+
+# Game Progression Variables
+var C_points: float = 0.0
+var flip_score: int = 0
+var st: float = 1.5
+var end: float = 3.0
+var spin_speed: float = 0.1
+var spawn_pick: int = 0
+
+@onready var rate: float = 1.0
+@onready var rate_S: float = 1.0
 
 # Obstacle Collisions Dev Toggle 
 @onready var obstacle_collisions: bool = false	# CHANGE TO TRUE LATER
@@ -24,49 +49,47 @@ const ARROW = preload("res://scenes/arrow.tscn")
 # Teleportation Threshold (DEBUG)
 var tp_threshold: int = 4000
 
-var C_points: float = 0.0
-var first_time: bool = true
-var flip_score: int = 0
-var double_jump: bool = true	# CHANGE TO FALSE LATER
-var can_move: bool = true	# CHANGE TO FALSE LATER
-var can_jump: bool = true
-var switched: bool = false
-var st: float = 1.5
-var end: float = 3.0
-var spin_speed: float = 0.1
-var spawn_pick: int = 0
-var spawning_allowed: bool = true
-var switching_allowed: bool = true
-var underground_escaped: bool = false
+# Underground Esacpe
 var escape_threshold: int = 0
-@onready var rate: float = 1.0
-@onready var rate_S: float = 1.0
+var underground_escaped: bool = false
 
 func _ready() -> void:
+	# Set Initial Game Rules
 	get_tree().paused = false
 	can_move = true # CHANGE TO FALSE LATER
 	double_jump = true # CHANGE TO FALSE LATER
 	can_jump = true
+	
+	# Hide the non-script instantiated obstacles
 	mainCactus.hide()
 	mainSpike.hide()
 	mainArrow.hide()
+	
+	# Initialise escape threshold for Underground Escape
 	escape_threshold = randi_range(4000, 6000)
 	escapeBox.global_position = Vector2(1170.0, 595.0)
+	
 	# Score Reset Dev Toggle
 	# ScoreSaver.reset_score()
+	
 	high_score.text = "Highest: " + str(ScoreSaver.highest)
-	flip_score = randi_range(300, 600)
 	msgbox.hide()
+	
+	# Score threshold for the first Switch
+	flip_score = randi_range(300, 600)
 
 @warning_ignore("unused_parameter")
 
 func _process(delta: float) -> void:
 	score.text = "Score: " + str(int(points))
+	
+	# Switch rotation direction based on current direction
 	if !switched:
 		sun.rotation += spin_speed * delta
 	else:
 		sun.rotation += -spin_speed * delta
-		
+	
+	# Flip Direction based on flip threshold OR Debug Key
 	if Input.is_action_just_pressed("debug_flip") or flip_score < 1:
 		if switching_allowed:
 			switch_dir()
@@ -74,9 +97,11 @@ func _process(delta: float) -> void:
 		else:
 			switched = false
 	
+	# Teleport to a score based on a set variable (FOR DEBUG)
 	if Input.is_action_just_pressed("TP-Score"):
 		tp_score()
 
+	# Storyline and ability unlock
 	if first_time and points == 100:
 		msgbox.show()
 		msgbox.text = "Hmmm... this seems like a boring\nchrome dino ripoff..."
@@ -96,11 +121,13 @@ func _process(delta: float) -> void:
 	if points == 1000:
 		double_jump = true
 
+	# Score animation on every 100 point increase
 	if points % 100 == 0 and points != 0:
 		var tween := create_tween()
 		tween.tween_property(score, "scale", Vector2(1.2, 1.2), 0.15)
 		tween.tween_property(score, "scale", Vector2.ONE, 0.15)
 	
+	# Underground Escape Box spawn trigger based on threshold
 	if escapeBox and points > escape_threshold:
 		if !switched:
 			escapeBox.position.x -= 5
@@ -127,15 +154,22 @@ func tp_score():
 # Cactus Placing Function
 func place_cacti():
 	var new_cacti = CACTUS.instantiate()
+	
+	# Declare required nodes
 	var anims: AnimatedSprite2D = new_cacti.get_node("AnimatedSprite2D")
 	var hitbox: CollisionPolygon2D = new_cacti.get_node("Area2D/area2dHitbox")
 	var collision: CollisionPolygon2D = new_cacti.get_node("CollisionShape2D")
+	
+	# Set spawn position based on direction
 	if switched == false:
 		new_cacti.global_position = Vector2(1234.0, 531.0)
 	else:
 		new_cacti.global_position = Vector2(-66.0, 531.0)
+		
 	add_child(new_cacti)
 	new_cacti.add_to_group("cacti")
+	
+	# Set Cacti type and change hitbox accordingly
 	anims.frame = randi_range(0, 4)
 	if anims.frame == 0:
 		var points0 = PackedVector2Array([
@@ -202,23 +236,31 @@ func place_cacti():
 		hitbox.position = Vector2(-0.5, 8.0)
 		collision.polygon = points4
 		collision.position = Vector2(-0.5, 8.0)
-		
+	
+	# Reset time to spawn next obstacle
 	$SpawnTime.wait_time = randf_range(st, end)
 
 # Spike Placing Function
 func place_spikes():
 	var new_spike = SPIKE.instantiate()
+	
+	# Set spawn position based on direction
 	if switched == false:
 		new_spike.global_position = Vector2(1234.0, 531.0)
 	else:
 		new_spike.global_position = Vector2(-66.0, 531.0)
+	
 	add_child(new_spike)
 	new_spike.add_to_group("spikes")
+	
+	# Reset time to spawn next obstacle
 	$SpawnTime.wait_time = randf_range(st, end)
 
 # Arrow Placing Function
 func place_arrows():
 	var new_arrow = ARROW.instantiate()
+	
+	# Set spawn height, position and rotation based on direction
 	var spawn_y = randf_range(480.0,580.0)
 	if switched == false:
 		new_arrow.global_position = Vector2(1234.0, spawn_y)
@@ -228,6 +270,8 @@ func place_arrows():
 		new_arrow.rotation = deg_to_rad(90.0)
 	add_child(new_arrow)
 	new_arrow.add_to_group("arrows")
+	
+	# Reset time to spawn next obstacle
 	$SpawnTime.wait_time = randf_range(st, end)
 	
 # Obstacle Spawner
@@ -241,11 +285,13 @@ func _on_timer_timeout() -> void:
 		elif spawn_pick == 3:
 			place_arrows()
 
-# Obstacle Despawning
+# Obstacle Despawning (when leaving screen)
 func _on_end_wall_left_body_entered(body: Node2D) -> void:
 	if body.is_in_group("cacti"):
 		body.queue_free()
 	if body.is_in_group("spikes"):
+		body.queue_free()
+	if body.is_in_group("arrows"):
 		body.queue_free()
 
 func _on_end_wall_right_body_entered(body: Node2D) -> void:
@@ -253,59 +299,80 @@ func _on_end_wall_right_body_entered(body: Node2D) -> void:
 		body.queue_free()
 	if body.is_in_group("spikes"):
 		body.queue_free()
-
-# Score and Cactus Spawn time Calculator
+	if body.is_in_group("arrows"):
+		body.queue_free()
+		
+# Score and Obtacle spawn time calculator
 func _on_sccd_timeout() -> void:
 	for i in range(points, C_points):
+		# Gradual Score increase
+			# 1) For smooth increase on screen
+			# 2) For the difficulty increase to function properly
 		if points < C_points:
 			points += 1
+			# Difficulty Increase
 			if int(points) % 50 == 0:
 				rate = snapped(rate, 0.001) + 0.025
 				if rate_S > 6.0:
 					rate_S = 6.0
+				# Underground Score Bonus
 				elif underground_escaped:
 					rate_S = rate - 1
 				else:
 					rate_S = rate
 				print("Rate: ", rate, ", Speed Rate: ", rate_S)
+				# Obstacle Spawn Time Calculator
 				st = 1.5 * (1 - (rate_S / (rate_S + 4)))
 				end = 3.0 * (1 - (rate_S / (rate_S + 3.99)))
+	# Actual score increase and Switch threshold score countdwon
 	C_points += int((round(1 * rate)))
 	flip_score -= int((round(1 * rate)))
 
-# Twist 1: Direction Switch
+# Direction Switch
 func switch_dir():
 	get_tree().paused = true
 	switched = !switched
+	
+	# First time gets longer invincibility
 	if first_time:
 		await get_tree().create_timer(4.0).timeout
 	await get_tree().create_timer(1.0).timeout
+	
+	# Clear all obstacles
 	for cactus in get_tree().get_nodes_in_group("cacti"):
 		cactus.queue_free()
 	for spike in get_tree().get_nodes_in_group("spikes"):
 		spike.queue_free()
 	for arrow in get_tree().get_nodes_in_group("arrows"):
 		arrow.queue_free()
+	
 	msgbox.hide()
 	get_tree().paused = false
 	print("Switched!")
+	
+	# Recalculate threshold for next switch
 	flip_score = randi_range(300, 500)
+	
+	# Reposition Escape Box based on direction
 	if !switched and escapeBox:
 		escapeBox.global_position = Vector2(1170.0, 595.0)
 	elif escapeBox:
 		escapeBox.global_position = Vector2(-130.0, 595.0)
 
-
+# Underground Escape
 func _on_dropdown_body_entered(_body: Node2D) -> void:
 	if points > 4000 and player.ducked:
+		# Disable rules in Underground Escape 
 		underground_escaped = true
 		print("Escaped Underground 👻")
 		obstacle_collisions = false
 		spawning_allowed = false
 		switching_allowed = false
+		# 15 Seconds of peace
 		print("15 seconds of peace + bonus score rate")
 		rate += 1
 		await get_tree().create_timer(15.0).timeout
+		# Remove score bonus and enable rules
 		underground_escaped = false
 		rate -= 1
 		print("Back to the hustle")

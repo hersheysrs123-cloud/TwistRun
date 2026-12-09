@@ -12,6 +12,7 @@ func _ready() -> void:
 		hitbox.set_deferred("disabled", "true")
 	
 func _physics_process(_delta: float) -> void:
+	# Movement based on current direction
 	if main.switched == false:
 		velocity.x = -SPEED * (main.rate_S)
 	else:

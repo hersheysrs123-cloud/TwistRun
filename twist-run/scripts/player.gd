@@ -2,8 +2,10 @@ extends CharacterBody2D
 
 @onready var main = get_parent()
 @onready var pauseButton: Button = $"../UI/PauseButton"
+
 const SPEED = 300.0
 const JUMP_VELOCITY = -1000.0
+
 var ducked: bool = false
 var active_tweens: Array[Tween] = []
 var dj_count: int = 2
@@ -12,7 +14,7 @@ func _ready() -> void:
 	get_tree().paused = false
 	
 func _process(_delta: float) -> void:
-	# Pause
+	# Pause.
 	if Input.is_action_just_pressed("Pause"):
 		get_tree().paused = !get_tree().paused
 		main.can_move = !main.can_move
@@ -32,6 +34,7 @@ func _physics_process(delta: float) -> void:
 	# Handle jump.
 	if Input.is_action_pressed("jump") and is_on_floor() and main.can_jump and !ducked:
 		velocity.y = JUMP_VELOCITY
+		# Stretch and Squish animation while Jumping
 		var tween := create_tween()
 		active_tweens.append(tween)
 		tween.finished.connect(func(): active_tweens.erase(tween))
@@ -46,6 +49,7 @@ func _physics_process(delta: float) -> void:
 			dj_count = 2
 		if dj_count > 0:
 			velocity.y = JUMP_VELOCITY
+			# Stretch and Squish animation while Jumping
 			var tween := create_tween()
 			active_tweens.append(tween)
 			tween.finished.connect(func(): active_tweens.erase(tween))
@@ -96,9 +100,10 @@ func clear_tweens():
 func _on_pause_button_pressed() -> void:
 	var tween := create_tween()
 	pauseButton.pivot_offset = Vector2(204, 54) / 2.0
+	# Pause Button Shrink -> Grow -> Original Animation
 	tween.tween_property(pauseButton, "scale", Vector2(0.85, 0.85), 0.15)
 	tween.tween_property(pauseButton, "scale", Vector2(1.05, 1.05), 0.15)
-	tween.tween_property(pauseButton, "scale", Vector2(1, 1), 0.15)
+	tween.tween_property(pauseButton, "scale", Vector2.ONE, 0.15)
 	get_tree().paused = !get_tree().paused
 	main.can_move = !main.can_move
 	main.can_jump = !main.can_jump
