@@ -49,11 +49,14 @@ var spawn_pick: int = 0
 @onready var obstacle_collisions: bool = false	# CHANGE TO TRUE LATER
 
 # Teleportation Threshold (DEBUG)
-var tp_threshold: int = 4000
+var tp_threshold: int = 9500
 
 # Underground Esacpe
 var escape_threshold: int = 0
 var underground_escaped: bool = false
+
+# Boss Mode
+var boss_mode: bool = false
 
 func _ready() -> void:
 	# Set Initial Game Rules
@@ -112,16 +115,21 @@ func _process(delta: float) -> void:
 		msgbox.text = "Wait! I sense some kind of energy..."
 	if first_time and points == 200:
 		msgbox.text = "Hold on-\nMy second brain cell seems to have activated!"
+	
+	# Activate Movement
 	if first_time and points == 250:
 		msgbox.text = "I can move left and right!!! (A / D)\n This is getting interesting..."
 	if points == 250:
 		can_move = true
+	
+	# First Switch
 	if first_time and flip_score < 5:
 		msgbox.text = "Beware-the energy has returned.\nThis warning won't last long next time.\nOne Second Of Invinicibility Granted."
 	
-	if first_time and points == 1000:
-		msgbox.text = "I can double jump..?"
+	# Activate Double Jump
 	if points == 1000:
+		msgbox.show()
+		msgbox.text = "I can double jump..?"
 		double_jump = true
 
 	# Score animation on every 100 point increase
@@ -138,6 +146,11 @@ func _process(delta: float) -> void:
 		else:
 			escapeBox.position.x += 5
 			switching_allowed = false
+	
+	# BOSS MODE
+	if points >= 10000 and !boss_mode:
+		boss_mode = true
+		activate_boss()
 		
 # Game Restart
 func restart():
@@ -385,3 +398,13 @@ func _on_dropdown_body_entered(_body: Node2D) -> void:
 		obstacle_collisions = false # CHANGE TO TRUE LATER
 		spawning_allowed = true
 		switching_allowed = true
+
+# BOSS MODE 😈
+func activate_boss():
+	print("BOSS MODE")
+	obstacle_collisions = false
+	spawning_allowed = false
+	switching_allowed = false
+	switched = false
+	timer.one_shot = false
+	timer.stop()
