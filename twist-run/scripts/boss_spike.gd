@@ -1,6 +1,6 @@
 extends Area2D
 
-
+@onready var main = get_parent()
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
@@ -10,3 +10,10 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	pass
 	
+
+
+func _on_body_entered(body: Node2D) -> void:
+	# add sounds and animation
+	if body == main.player:
+		main.player_health -= 10
+	print(main.player_health)

@@ -6,6 +6,7 @@ const SPIKE = preload("res://scenes/spike.tscn")
 const ARROW = preload("res://scenes/arrow.tscn")
 const BOMB = preload("res://scenes/bomb.tscn")
 const B_SPIKE = preload("res://scenes/boss spike.tscn")
+const DRONE = preload("res://scenes/drone.tscn")
 
 @export var Player: CharacterBody2D
 
@@ -68,6 +69,7 @@ var boss_mode: bool = false
 var attacks: int = 4
 var drones: int = 5
 var C_attack: int = 0
+var player_health: float = 100.0
 
 func _ready() -> void:
 	# Set Initial Game Rules
@@ -92,6 +94,10 @@ func _ready() -> void:
 	msgbox.hide()
 	stamp.hide()
 	boss.hide()
+	bomb.hide()
+	boss_spike.hide()
+	drone.hide()
+	drone.queue_free()
 	
 	# Score threshold for the first Switch
 	flip_score = randi_range(300, 600)
@@ -350,7 +356,7 @@ func _on_sccd_timeout() -> void:
 				# Underground Score Bonus
 				elif underground_escaped:
 					rate_S = rate - 1
-				print("Rate: ", rate, ", Speed Rate: ", rate_S)
+				#print("Rate: ", rate, ", Speed Rate: ", rate_S)
 				# Obstacle Spawn Time Calculator
 				st = 1.5 * (1 - (rate_S / (rate_S + 4)))
 				end = 3.0 * (1 - (rate_S / (rate_S + 3.99)))
@@ -415,6 +421,7 @@ func _on_dropdown_body_entered(_body: Node2D) -> void:
 
 # BOSS MODE 😈
 func activate_boss():
+	# Disable game rules to prepare for boss fight
 	print("BOSS MODE 😈")
 	obstacle_collisions = false
 	spawning_allowed = false
@@ -424,15 +431,17 @@ func activate_boss():
 	timer.stop()
 	points = 10000
 	score.scale = Vector2.ONE
-	boss.global_position = Vector2(916.0, 435.0)
+	# Initialise Boss
+	boss.global_position = Vector2(915.0, 435.0)
 	boss.show()
 	boss_timer.start(5)
 
 # Boss Attack Cooldown
 func _on_boss_attack_timeout() -> void:
+	# Max Drones spawnable = 5
 	if drones < 1:
 		attacks = 3
-	C_attack = randi_range(2, 2)#attacks)
+	C_attack = randi_range(3, 3)#attacks)
 	if C_attack == 1:
 		for i in range(10):
 			let_it_rain()
@@ -441,21 +450,34 @@ func _on_boss_attack_timeout() -> void:
 		for i in range(5):
 			spike_barrage()
 			await get_tree().create_timer(0.25).timeout
+	if C_attack == 3:
+		spawn_drone()
 
+# Boss Attack 1: Bomb Rain
 func let_it_rain():
 	var new_bomb = BOMB.instantiate()
+	# Pick random X spawn
 	var spawn_x: float = randf_range(70, 700)
 	new_bomb.global_position = Vector2(spawn_x, -10.0)
 	add_child(new_bomb)
 
+# Boss Attack 2: Spike Barrage
 func spike_barrage():
 	var new_b_spike = B_SPIKE.instantiate()
+	# Pick random X spawn
 	var spawn_x: float = randf_range(70, 700)
-	new_b_spike.global_position = Vector2(spawn_x, 640)
+	new_b_spike.global_position = Vector2(spawn_x, 680)
 	add_child(new_b_spike)
-	var tween := create_tween()
-	tween.tween_property(new_b_spike, "scale:y", 4.0, 0.25)
+	# Rising and retreating animations
+	var tween1 := create_tween()
+	tween1.tween_property(new_b_spike, "scale:y", 5.0, 0.25)
 	await get_tree().create_timer(3).timeout
+	var tween2 := create_tween()
+	tween2.tween_property(new_b_spike, "scale:y", 0.5, 0.25)
+	await get_tree().create_timer(0.25).timeout
 	new_b_spike.queue_free()
-	
-	
+
+func spawn_drone():
+	var new_drone = DRONE.instantiate()
+	#new_drone.global_position = Vector2(915.0, 550.0)
+	add_child(new_drone)

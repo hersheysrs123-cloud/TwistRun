@@ -297,8 +297,7 @@ position = Vector2(-115, -102)
 scale = Vector2(0.5, 0.5)
 
 [node name="boss_spike" parent="." unique_id=1750784408 instance=ExtResource("14_jbj1t")]
-position = Vector2(-165, -99)
-scale = Vector2(0.3125, 1.0625)
+position = Vector2(-187, -98)
 
 [connection signal="timeout" from="SpawnTime" to="." method="_on_timer_timeout"]
 [connection signal="body_entered" from="End Wall Left" to="." method="_on_end_wall_left_body_entered"]
