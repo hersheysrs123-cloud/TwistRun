@@ -29,6 +29,7 @@ const DRONE = preload("res://scenes/drone.tscn")
 @onready var bomb: Area2D = $bomb
 @onready var drone: Area2D = $drone
 @onready var boss_spike: Area2D = $boss_spike
+@onready var boss_lifetime: Timer = $boss_time
 
 # Score Variable
 @onready var points = ScoreSaver.points
@@ -70,6 +71,7 @@ var attacks: int = 4
 var drones: int = 5
 var C_attack: int = 0
 var player_health: float = 100.0
+var start_countdown: bool = false
 
 func _ready() -> void:
 	# Set Initial Game Rules
@@ -169,6 +171,14 @@ func _process(delta: float) -> void:
 	if points >= 10000 and !boss_mode:
 		boss_mode = true
 		activate_boss()
+		boss_lifetime.start()
+		msgbox.show()
+		msgbox.text = "The AI has escaped!\nIt's coming for the Evolution Crystal! \nSurvive for 2.5 minutes while the developers override it!"
+		await get_tree().create_timer(10).timeout
+		start_countdown = true
+	
+	if boss_mode and start_countdown:
+		msgbox.text = "Survive for " + str(snapped(boss_lifetime.time_left, 1)) + "s."
 	
 	if points >= 9500:
 		switching_allowed = false
@@ -440,8 +450,8 @@ func activate_boss():
 func _on_boss_attack_timeout() -> void:
 	# Max Drones spawnable = 5
 	if drones < 1:
-		attacks = 3
-	C_attack = randi_range(3, 3)#attacks)
+		attacks = 2
+	C_attack = randi_range(1, 3)#attacks)
 	if C_attack == 1:
 		for i in range(10):
 			let_it_rain()
@@ -452,6 +462,7 @@ func _on_boss_attack_timeout() -> void:
 			await get_tree().create_timer(0.25).timeout
 	if C_attack == 3:
 		spawn_drone()
+		drones -= 1
 
 # Boss Attack 1: Bomb Rain
 func let_it_rain():
@@ -479,5 +490,13 @@ func spike_barrage():
 
 func spawn_drone():
 	var new_drone = DRONE.instantiate()
-	#new_drone.global_position = Vector2(915.0, 550.0)
+	new_drone.global_position = Vector2(915.0, 550.0)
 	add_child(new_drone)
+	#await get_tree().create_timer(10).timeout
+
+func _on_boss_time_timeout() -> void:
+	msgbox.text = "YOU WIN"
+	self.set_process(false)
+	await get_tree().create_timer(10).timeout
+	get_tree().paused = true
+	self.queue_free()

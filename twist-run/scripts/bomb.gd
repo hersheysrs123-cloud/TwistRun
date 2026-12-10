@@ -26,5 +26,5 @@ func _on_body_entered(_body: Node2D) -> void:
 		main.player_health -= 10
 	elif self.global_position.distance_to(main.player.global_position) < 200:
 		main.player_health -= 2
-	print(main.player_health)
+	#print(main.player_health)
 	self.queue_free()

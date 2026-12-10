@@ -7,10 +7,13 @@ var curve_done: bool = false
 var rotated: bool = false
 var curve := Curve2D.new()
 var distance_traveled: float = 0.0
+var can_fall: bool = false
 @onready var bullet: Area2D = $Bullet
 @onready var main = get_parent()
 
 func _ready() -> void:
+	can_fall = false
+	can_shoot = true
 	bullet.queue_free()
 	var spawn_x = randi_range(100, 800)
 	var spawn_y = randi_range(150, 400)
@@ -18,7 +21,18 @@ func _ready() -> void:
 	curve.add_point(Vector2(915, 550), Vector2(randi_range(100, 300), randi_range(-200, -100)), Vector2(randi_range(100, 200), randi_range(-300, -100)))
 	curve.add_point(spawn, Vector2(randi_range(100, 300), randi_range(-200, -100)), Vector2(randi_range(100, 200), randi_range(-300, -100)))
 
+func _physics_process(delta: float) -> void:
+	if can_fall:
+		position.y += get_gravity() * delta * 0.6
+		rotation = 0
+	if position.y >= 570.0:
+		can_fall = false
+
 func _process(delta: float) -> void:
+	if can_fall:
+		can_shoot = false
+		#global_position = Vector2(915, 550)#get_gravity() * delta
+	
 	if  distance_traveled >= curve.get_baked_length():
 		global_position = curve.sample_baked(curve.get_baked_length(), true)
 		curve_done = true
@@ -43,7 +57,7 @@ func spawn_bullet():
 		new_bullet.scale *= 0.2
 		get_parent().add_child(new_bullet)
 		can_shoot = false
-		await get_tree().create_timer(0.25).timeout
+		await get_tree().create_timer(0.3).timeout
 		can_shoot = true
 
 func _on_body_entered(body: Node2D) -> void:
@@ -52,3 +66,8 @@ func _on_body_entered(body: Node2D) -> void:
 		main.player_health -= 20
 		self.queue_free()
 	print(main.player_health)
+
+func _on_timer_timeout() -> void:
+	print("One should fall right about now")
+	can_fall = true
+	self.set_process(false)

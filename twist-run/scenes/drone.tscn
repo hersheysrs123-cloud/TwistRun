@@ -22,6 +22,12 @@ texture = SubResource("GradientTexture2D_6bl7j")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2124044372]
 shape = SubResource("RectangleShape2D_a4ckr")
 
+[node name="Timer" type="Timer" parent="." unique_id=494644298]
+wait_time = 10.0
+one_shot = true
+autostart = true
+
 [node name="Bullet" parent="." unique_id=1432473099 instance=ExtResource("1_dil0n")]
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

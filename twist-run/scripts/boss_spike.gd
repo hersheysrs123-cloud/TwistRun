@@ -16,4 +16,4 @@ func _on_body_entered(body: Node2D) -> void:
 	# add sounds and animation
 	if body == main.player:
 		main.player_health -= 10
-	print(main.player_health)
+	#print(main.player_health)
