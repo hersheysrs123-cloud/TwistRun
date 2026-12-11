@@ -15,9 +15,11 @@ func _ready() -> void:
 	can_fall = false
 	can_shoot = true
 	bullet.queue_free()
+	# Random spawn location
 	var spawn_x = randi_range(100, 800)
 	var spawn_y = randi_range(150, 400)
 	spawn = Vector2(spawn_x, spawn_y)
+	# Follow cuved path to spawn
 	curve.add_point(Vector2(915, 550), Vector2(randi_range(100, 300), randi_range(-200, -100)), Vector2(randi_range(100, 200), randi_range(-300, -100)))
 	curve.add_point(spawn, Vector2(randi_range(100, 300), randi_range(-200, -100)), Vector2(randi_range(100, 200), randi_range(-300, -100)))
 

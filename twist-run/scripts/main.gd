@@ -493,7 +493,6 @@ func spawn_drone():
 	var new_drone = DRONE.instantiate()
 	new_drone.global_position = Vector2(915.0, 550.0)
 	add_child(new_drone)
-	#await get_tree().create_timer(10).timeout
 
 func _on_boss_time_timeout() -> void:
 	msgbox.text = "YOU WIN"
