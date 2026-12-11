@@ -43,6 +43,7 @@ var just_switched: bool = false
 var spawning_allowed: bool = true
 var switching_allowed: bool = true
 var first_time: bool = true
+@onready var inf_mode: bool = false
 
 # Game Progression Variables
 var C_points: float = 0.0
@@ -159,7 +160,7 @@ func _process(delta: float) -> void:
 		tween.tween_property(score, "scale", Vector2.ONE, 0.15)
 	
 	# Underground Escape Box spawn trigger based on threshold
-	if escapeBox and points > escape_threshold and points < 6500:
+	if escapeBox and points > escape_threshold and points < 6500 and !inf_mode:
 		if !switched:
 			escapeBox.position.x -= 5
 			switching_allowed = false
@@ -168,7 +169,7 @@ func _process(delta: float) -> void:
 			switching_allowed = false
 	
 	# BOSS MODE
-	if points >= 10000 and !boss_mode:
+	if points >= 10000 and !boss_mode and !inf_mode:
 		boss_mode = true
 		activate_boss()
 		boss_lifetime.start()

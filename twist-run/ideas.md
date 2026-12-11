@@ -6,11 +6,11 @@
  - [DONE] Underground Track
  - Boss Mode
 	- Smack Down
-	- Falling projectiles
-	- Spikes from the ground (Evoker-like)
-	- Drones that shoot you and act as perma land mines after (spawns 5)
+	- [DONE] Falling projectiles
+	- [DONE] Spikes from the ground (Evoker-like)
+	- [DONE] Drones that shoot you and act as perma land mines after (spawns 5)
  - Improve Game Quality as Game progresses (even obstacles)
- - Infinite Mode
+ - [DONE] Infinite Mode
  - Phantom Mode (Decolorisation and arrow replaced by phantom, and pitfalls into the abyss)
  - Evolution Sprites (start from cell, to monkey, to human, to cyborg, to final form, etc.)
  - Evolution Sprites Powerups
