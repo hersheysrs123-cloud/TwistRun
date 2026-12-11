@@ -43,6 +43,7 @@ var just_switched: bool = false
 var spawning_allowed: bool = true
 var switching_allowed: bool = true
 var first_time: bool = true
+# Infinite Mode Toggle
 @onready var inf_mode: bool = false
 
 # Game Progression Variables
@@ -452,7 +453,8 @@ func _on_boss_attack_timeout() -> void:
 	# Max Drones spawnable = 5
 	if drones < 1:
 		attacks = 2
-	C_attack = randi_range(1, 3)#attacks)
+	# Random attack chooser
+	C_attack = randi_range(1, attacks)
 	if C_attack == 1:
 		for i in range(10):
 			let_it_rain()
@@ -491,9 +493,11 @@ func spike_barrage():
 
 func spawn_drone():
 	var new_drone = DRONE.instantiate()
+	# Initialise starting position
 	new_drone.global_position = Vector2(915.0, 550.0)
 	add_child(new_drone)
 
+# Yay! You Win! =D
 func _on_boss_time_timeout() -> void:
 	msgbox.text = "YOU WIN"
 	self.set_process(false)
