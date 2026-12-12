@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cvhlgkuejmelv"
-path="res://.godot/imported/Rabbit_Brown_Idle.png-a17595056c4e3fc1d8e01b742af4f515.ctex"
+uid="uid://dfoecw1ohm38i"
+path="res://.godot/imported/infinite.png-f32e8edada1b5ecdd9b0562d9b2087c9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Rabbit_Brown_Idle.png"
-dest_files=["res://.godot/imported/Rabbit_Brown_Idle.png-a17595056c4e3fc1d8e01b742af4f515.ctex"]
+source_file="res://assets/infinite.png"
+dest_files=["res://.godot/imported/infinite.png-f32e8edada1b5ecdd9b0562d9b2087c9.ctex"]
 
 [params]
 

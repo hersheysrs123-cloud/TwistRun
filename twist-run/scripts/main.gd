@@ -23,6 +23,11 @@ const DRONE = preload("res://scenes/drone.tscn")
 @onready var pauseButton: Button = $UI/PauseButton
 @onready var escapeBox: Area2D = $Area2D
 @onready var stamp: Sprite2D = $Stamp
+@onready var bg_blue: Sprite2D = $"background blue"
+@onready var bg_dark: Sprite2D = $"background dark"
+@onready var win: Sprite2D = $"you win"
+@onready var lose: Sprite2D = $"you lose"
+@onready var pause_scene: Node2D = $pause
 
 @onready var boss: CharacterBody2D = $Boss
 @onready var boss_timer: Timer = $boss_attack
@@ -35,8 +40,8 @@ const DRONE = preload("res://scenes/drone.tscn")
 @onready var points = ScoreSaver.points
 
 # Booleans for Game Rules
-var double_jump: bool = true	# CHANGE TO FALSE LATER
-var can_move: bool = true	# CHANGE TO FALSE LATER
+var double_jump: bool = false	# CHANGE TO FALSE LATER
+var can_move: bool = false	# CHANGE TO FALSE LATER
 var can_jump: bool = true
 var switched: bool = false
 var just_switched: bool = false
@@ -44,7 +49,7 @@ var spawning_allowed: bool = true
 var switching_allowed: bool = true
 var first_time: bool = true
 # Infinite Mode Toggle
-@onready var inf_mode: bool = false
+@onready var inf_mode = ScoreSaver.infinite
 
 # Game Progression Variables
 var C_points: float = 0.0
@@ -58,7 +63,7 @@ var spawn_pick: int = 0
 @onready var rate_S: float = 1.0
 
 # Obstacle Collisions Dev Toggle 
-@onready var obstacle_collisions: bool = false	# CHANGE TO TRUE LATER
+@onready var obstacle_collisions: bool = true	# CHANGE TO TRUE LATER
 
 # Teleportation Threshold (DEBUG)
 var tp_threshold: int = 9900
@@ -78,8 +83,8 @@ var start_countdown: bool = false
 func _ready() -> void:
 	# Set Initial Game Rules
 	get_tree().paused = false
-	can_move = true # CHANGE TO FALSE LATER
-	double_jump = true # CHANGE TO FALSE LATER
+	can_move = false # CHANGE TO FALSE LATER
+	double_jump = false # CHANGE TO FALSE LATER
 	can_jump = true
 	
 	# Hide the non-script instantiated obstacles
@@ -102,6 +107,10 @@ func _ready() -> void:
 	boss_spike.hide()
 	drone.hide()
 	drone.queue_free()
+	win.hide()
+	lose.hide()
+	bg_dark.hide()
+	bg_blue.show()
 	
 	# Score threshold for the first Switch
 	flip_score = randi_range(300, 600)
@@ -118,7 +127,8 @@ func _process(delta: float) -> void:
 		sun.rotation += -spin_speed * delta
 	
 	# Flip Direction based on flip threshold OR Debug Key
-	if Input.is_action_just_pressed("debug_flip") or flip_score < 1:
+	#Input.is_action_just_pressed("debug_flip")
+	if flip_score < 1:
 		if switching_allowed:
 			switch_dir()
 			first_time = false
@@ -126,8 +136,8 @@ func _process(delta: float) -> void:
 			switched = false
 	
 	# Teleport to a score based on a set variable (FOR DEBUG)
-	if Input.is_action_just_pressed("TP-Score"):
-		tp_score()
+	#if Input.is_action_just_pressed("TP-Score"):
+		#tp_score()
 
 	# Storyline and ability unlock
 	if first_time and points == 100:
@@ -175,17 +185,24 @@ func _process(delta: float) -> void:
 		activate_boss()
 		boss_lifetime.start()
 		msgbox.show()
-		msgbox.text = "The AI has escaped!\nIt's coming for the Evolution Crystal! \nSurvive for 2.5 minutes while the developers override it!"
+		msgbox.text = "The EYE has escaped!\nIt's coming for the YOU! \nSurvive for 2.5 minutes while it gets overriden it!"
 		await get_tree().create_timer(10).timeout
 		start_countdown = true
 	
 	if boss_mode and start_countdown:
-		msgbox.text = "Survive for " + str(snapped(boss_lifetime.time_left, 1)) + "s."
+		msgbox.text = "Survive for " + str(snapped(boss_lifetime.time_left, 1)) + "s.\nHealth: " + str(player_health)
 	
 	if points >= 9500:
 		switching_allowed = false
-		switched = false
-		
+		if boss_mode:
+			switched = false
+	
+	if points >= 10000 and !boss_mode:
+		switching_allowed = true
+	
+	if player_health < 1:
+		game_over()
+
 # Game Restart
 func restart():
 	points = 0
@@ -212,9 +229,9 @@ func place_cacti():
 	
 	# Set spawn position based on direction
 	if switched == false:
-		new_cacti.global_position = Vector2(1234.0, 531.0)
+		new_cacti.global_position = Vector2(1234.0, 528.0)
 	else:
-		new_cacti.global_position = Vector2(-66.0, 531.0)
+		new_cacti.global_position = Vector2(-66.0, 528.0)
 		
 	add_child(new_cacti)
 	new_cacti.add_to_group("cacti")
@@ -296,9 +313,9 @@ func place_spikes():
 	
 	# Set spawn position based on direction
 	if switched == false:
-		new_spike.global_position = Vector2(1234.0, 531.0)
+		new_spike.global_position = Vector2(1234.0, 528.0)
 	else:
-		new_spike.global_position = Vector2(-66.0, 531.0)
+		new_spike.global_position = Vector2(-66.0, 528.0)
 	
 	add_child(new_spike)
 	new_spike.add_to_group("spikes")
@@ -314,10 +331,10 @@ func place_arrows():
 	var spawn_y = randf_range(480.0,580.0)
 	if switched == false:
 		new_arrow.global_position = Vector2(1234.0, spawn_y)
-		new_arrow.rotation = deg_to_rad(270.0)
+		new_arrow.rotation = deg_to_rad(-45.0)
 	else:
 		new_arrow.global_position = Vector2(-66.0, spawn_y)
-		new_arrow.rotation = deg_to_rad(90.0)
+		new_arrow.rotation = deg_to_rad(135.0)
 	add_child(new_arrow)
 	new_arrow.add_to_group("arrows")
 	
@@ -363,7 +380,7 @@ func _on_sccd_timeout() -> void:
 			# Difficulty Increase
 			if int(points) % 50 == 0:
 				rate = snapped(rate, 0.001) + 0.025
-				if rate < 5.025:
+				if rate < 4.025:
 					rate_S = rate
 				# Underground Score Bonus
 				elif underground_escaped:
@@ -419,17 +436,32 @@ func _on_dropdown_body_entered(_body: Node2D) -> void:
 		obstacle_collisions = false
 		spawning_allowed = false
 		switching_allowed = false
+		bg_blue.hide()
+		bg_dark.show()
+		for cactus in get_tree().get_nodes_in_group("cacti"):
+			cactus.queue_free()
+		for spike in get_tree().get_nodes_in_group("spikes"):
+			spike.queue_free()
+		for arrow in get_tree().get_nodes_in_group("arrows"):
+			arrow.queue_free()
 		# 15 Seconds of peace
 		print("15 seconds of peace + bonus score rate")
+		msgbox.show()
+		msgbox.text = "15 seconds of peace + bonus score rate"
 		rate += 1
 		await get_tree().create_timer(15.0).timeout
 		# Remove score bonus and enable rules
 		underground_escaped = false
 		rate -= 1
 		print("Back to the hustle")
-		obstacle_collisions = false # CHANGE TO TRUE LATER
+		msgbox.text = "Back to the hustle"
+		bg_dark.hide()
+		bg_blue.show()
+		obstacle_collisions = true# CHANGE TO TRUE LATER
 		spawning_allowed = true
 		switching_allowed = true
+		await get_tree().create_timer(5.0).timeout
+		msgbox.hide()
 
 # BOSS MODE 😈
 func activate_boss():
@@ -466,6 +498,7 @@ func _on_boss_attack_timeout() -> void:
 	if C_attack == 3:
 		spawn_drone()
 		drones -= 1
+	print(player_health)
 
 # Boss Attack 1: Bomb Rain
 func let_it_rain():
@@ -480,11 +513,11 @@ func spike_barrage():
 	var new_b_spike = B_SPIKE.instantiate()
 	# Pick random X spawn
 	var spawn_x: float = randf_range(70, 700)
-	new_b_spike.global_position = Vector2(spawn_x, 680)
+	new_b_spike.global_position = Vector2(spawn_x, 600)
 	add_child(new_b_spike)
 	# Rising and retreating animations
 	var tween1 := create_tween()
-	tween1.tween_property(new_b_spike, "scale:y", 5.0, 0.25)
+	tween1.tween_property(new_b_spike, "scale:y", 5.0, 0.5)
 	await get_tree().create_timer(3).timeout
 	var tween2 := create_tween()
 	tween2.tween_property(new_b_spike, "scale:y", 0.5, 0.25)
@@ -500,7 +533,13 @@ func spawn_drone():
 # Yay! You Win! =D
 func _on_boss_time_timeout() -> void:
 	msgbox.text = "YOU WIN"
+	win.show()
 	self.set_process(false)
 	await get_tree().create_timer(10).timeout
 	get_tree().paused = true
 	self.queue_free()
+
+# Game Over :(
+func game_over():
+	lose.show()
+	pause_scene._on_area_2d_body_entered(player)

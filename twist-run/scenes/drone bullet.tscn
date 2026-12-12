@@ -1,19 +1,29 @@
 [gd_scene format=3 uid="uid://dnr3treg2jw8p"]
 
-[ext_resource type="Texture2D" uid="uid://dg3stg7bih3br" path="res://icon.svg" id="1_2p4yr"]
 [ext_resource type="Script" uid="uid://cojfhk4cd0ry2" path="res://scripts/drone_bullet.gd" id="1_mhudg"]
 
+[sub_resource type="Gradient" id="Gradient_2p4yr"]
+offsets = PackedFloat32Array(0, 0.47080293, 0.7116788, 1)
+colors = PackedColorArray(1, 0.10980392, 0.15686275, 1, 0.76179326, 0.32648283, 0.091823295, 1, 0.8784314, 0.3764706, 0.105882354, 1, 1, 0.81960785, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_1r4ts"]
+gradient = SubResource("Gradient_2p4yr")
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hjvny"]
-size = Vector2(128, 128)
+size = Vector2(128, 50.000004)
 
 [node name="Area2D" type="Area2D" unique_id=1432473099]
+z_index = -1
 scale = Vector2(0.2, 0.2)
 script = ExtResource("1_mhudg")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1277404875]
-texture = ExtResource("1_2p4yr")
+position = Vector2(-5.722046e-06, -1.9073486e-06)
+scale = Vector2(2.0312498, 0.78124994)
+texture = SubResource("GradientTexture2D_1r4ts")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=575129426]
+scale = Vector2(0.9999998, 0.9999998)
 shape = SubResource("RectangleShape2D_hjvny")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

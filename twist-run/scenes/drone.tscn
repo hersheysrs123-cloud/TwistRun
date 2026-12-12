@@ -2,32 +2,68 @@
 
 [ext_resource type="PackedScene" uid="uid://dnr3treg2jw8p" path="res://scenes/drone bullet.tscn" id="1_dil0n"]
 [ext_resource type="Script" uid="uid://ccvypoxi2m21p" path="res://scripts/drone.gd" id="1_knnud"]
+[ext_resource type="Texture2D" uid="uid://pumcbhwdkhcp" path="res://assets/drone.png" id="3_1r4ts"]
 
-[sub_resource type="Gradient" id="Gradient_wymg3"]
-offsets = PackedFloat32Array(0, 0.540146, 1)
-colors = PackedColorArray(0, 0, 0, 1, 0.5343832, 0.46668178, 0.83594793, 1, 1, 1, 1, 1)
+[sub_resource type="AtlasTexture" id="AtlasTexture_umx5g"]
+atlas = ExtResource("3_1r4ts")
+region = Rect2(0, 0, 32, 32)
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_6bl7j"]
-gradient = SubResource("Gradient_wymg3")
+[sub_resource type="AtlasTexture" id="AtlasTexture_k1p8w"]
+atlas = ExtResource("3_1r4ts")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f6asb"]
+atlas = ExtResource("3_1r4ts")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nxcwj"]
+atlas = ExtResource("3_1r4ts")
+region = Rect2(0, 96, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hjvny"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_umx5g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k1p8w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f6asb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nxcwj")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 4.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_a4ckr"]
-size = Vector2(64, 64)
+size = Vector2(19, 14)
 
 [node name="Area2D" type="Area2D" unique_id=56047064]
+scale = Vector2(4, 4)
 script = ExtResource("1_knnud")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1777402939]
-texture = SubResource("GradientTexture2D_6bl7j")
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=483604234]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_hjvny")
+autoplay = "default"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2124044372]
+position = Vector2(-0.5, 1)
 shape = SubResource("RectangleShape2D_a4ckr")
+
+[node name="Bullet" parent="." unique_id=1432473099 instance=ExtResource("1_dil0n")]
+texture_filter = 1
+scale = Vector2(0.05, 0.05)
 
 [node name="Timer" type="Timer" parent="." unique_id=494644298]
 wait_time = 10.0
 one_shot = true
 autostart = true
-
-[node name="Bullet" parent="." unique_id=1432473099 instance=ExtResource("1_dil0n")]
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

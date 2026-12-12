@@ -62,7 +62,7 @@ func spawn_bullet():
 	if can_shoot and rotated:
 		var new_bullet = BULLET.instantiate()
 		new_bullet.global_transform = global_transform
-		new_bullet.scale *= 0.2
+		new_bullet.scale *= 0.025
 		get_parent().add_child(new_bullet)
 		can_shoot = false
 		await get_tree().create_timer(0.3).timeout

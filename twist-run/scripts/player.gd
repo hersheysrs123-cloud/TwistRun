@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 @onready var main = get_parent()
 @onready var pauseButton: Button = $"../UI/PauseButton"
+@onready var screen = $VisibleOnScreenNotifier2D
 
 const SPEED = 300.0
 const JUMP_VELOCITY = -1000.0
@@ -19,6 +20,9 @@ func _process(_delta: float) -> void:
 		get_tree().paused = !get_tree().paused
 		main.can_move = !main.can_move
 		main.can_jump = !main.can_jump
+	
+	if !screen.is_on_screen():
+		main.game_over()
 	
 func _physics_process(delta: float) -> void:
 	# Stop all movement.

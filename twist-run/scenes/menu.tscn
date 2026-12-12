@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://bxkksvao4qtkr"]
+
+[ext_resource type="Texture2D" uid="uid://bsvuga4eacupw" path="res://assets/normal.png" id="1_con2f"]
+[ext_resource type="Script" uid="uid://de8yg3tbjxhwl" path="res://scripts/menu.gd" id="1_mhnvy"]
+[ext_resource type="Texture2D" uid="uid://c03sif6wvwcbd" path="res://assets/start.png" id="1_yqeox"]
+[ext_resource type="Texture2D" uid="uid://dfoecw1ohm38i" path="res://assets/infinite.png" id="2_mhnvy"]
+[ext_resource type="Texture2D" uid="uid://c1pqq0qc8s2jn" path="res://assets/night sky.png" id="5_4ytvr"]
+
+[node name="Menu" type="Control" unique_id=1060170666]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1154.0
+offset_bottom = 648.0
+script = ExtResource("1_mhnvy")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1893979340]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Normal" type="Button" parent="VBoxContainer" unique_id=1661201715]
+texture_filter = 1
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+size_flags_horizontal = 4
+icon = ExtResource("1_con2f")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Infinite" type="Button" parent="VBoxContainer" unique_id=1816141357]
+texture_filter = 1
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+toggle_mode = true
+icon = ExtResource("2_mhnvy")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Start" type="Button" parent="VBoxContainer" unique_id=2050536247]
+texture_filter = 1
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+size_flags_horizontal = 4
+icon = ExtResource("1_yqeox")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=277806183]
+z_index = -3
+position = Vector2(626, 333)
+scale = Vector2(40.125, 21.8125)
+texture = ExtResource("5_4ytvr")

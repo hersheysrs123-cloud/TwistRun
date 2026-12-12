@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="TwistRun"
-run/main_scene="uid://jghuaqp8sl0j"
+run/main_scene="uid://bxkksvao4qtkr"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 

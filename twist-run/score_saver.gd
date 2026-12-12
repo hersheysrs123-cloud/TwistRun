@@ -4,6 +4,7 @@ extends Node
 var highest: int = 1
 const PATH = "user://HighScore.save"
 var points: int = 0
+var infinite: bool = false
 
 func _ready() -> void:
 	load_score()
