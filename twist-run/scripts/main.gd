@@ -48,6 +48,8 @@ var just_switched: bool = false
 var spawning_allowed: bool = true
 var switching_allowed: bool = true
 var first_time: bool = true
+var can_pause: bool = true
+var movable: bool = false
 # Infinite Mode Toggle
 @onready var inf_mode = ScoreSaver.infinite
 
@@ -153,6 +155,7 @@ func _process(delta: float) -> void:
 		msgbox.text = "I can move left and right!!! (A / D)\n This is getting interesting..."
 	if points == 250:
 		can_move = true
+		movable = true
 	
 	# First Switch
 	if first_time and flip_score < 5:

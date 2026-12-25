@@ -16,9 +16,10 @@ func _ready() -> void:
 	
 func _process(_delta: float) -> void:
 	# Pause.
-	if Input.is_action_just_pressed("Pause"):
+	if Input.is_action_just_pressed("Pause") and main.can_pause:
 		get_tree().paused = !get_tree().paused
-		main.can_move = !main.can_move
+		if main.movable:
+			main.can_move = !main.can_move
 		main.can_jump = !main.can_jump
 	
 	if !screen.is_on_screen():
@@ -102,15 +103,17 @@ func clear_tweens():
 
 # Pause Button
 func _on_pause_button_pressed() -> void:
-	var tween := create_tween()
-	pauseButton.pivot_offset = Vector2(204, 54) / 2.0
-	# Pause Button Shrink -> Grow -> Original Animation
-	tween.tween_property(pauseButton, "scale", Vector2(0.85, 0.85), 0.15)
-	tween.tween_property(pauseButton, "scale", Vector2(1.05, 1.05), 0.15)
-	tween.tween_property(pauseButton, "scale", Vector2.ONE, 0.15)
-	get_tree().paused = !get_tree().paused
-	main.can_move = !main.can_move
-	main.can_jump = !main.can_jump
+	if main.can_pause:
+		var tween := create_tween()
+		pauseButton.pivot_offset = Vector2(204, 54) / 2.0
+		# Pause Button Shrink -> Grow -> Original Animation
+		tween.tween_property(pauseButton, "scale", Vector2(0.85, 0.85), 0.15)
+		tween.tween_property(pauseButton, "scale", Vector2(1.05, 1.05), 0.15)
+		tween.tween_property(pauseButton, "scale", Vector2.ONE, 0.15)
+		get_tree().paused = !get_tree().paused
+		if main.movable:
+			main.can_move = !main.can_move
+		main.can_jump = !main.can_jump
 
 # Switch! Stamp
 func animate_stamp():
